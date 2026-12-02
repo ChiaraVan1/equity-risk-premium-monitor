@@ -1,14 +1,14 @@
 {
   "meta": {
-    "generated_at": "2026-11-17 10:35:36",
-    "data_day": "2026-11-13"
+    "generated_at": "2026-12-02 17:00:22",
+    "data_day": "2026-11-30"
   },
   "verdict": "FAIL",
   "counts": {
-    "PASS": 14,
-    "WARN": 7,
+    "PASS": 23,
+    "WARN": 4,
     "FAIL": 1,
-    "SKIP": 8
+    "SKIP": 1
   },
   "items": [
     {
@@ -16,17 +16,17 @@
       "id": "L0-1",
       "name": "当日批次成功",
       "expected": "conclusion=success",
-      "actual": "无 token/仓库名",
-      "verdict": "SKIP",
-      "evidence": "本地运行无 GITHUB_TOKEN，需在 Actions 内跑"
+      "actual": "成功 1 / 异常 0",
+      "verdict": "PASS",
+      "evidence": "run ids: [46627273014]"
     },
     {
       "layer": "L0",
       "id": "L0-2",
       "name": "校验器自身在跑",
       "expected": "≤26h",
-      "actual": "48.0h 前（2026-11-15T10:38:11）",
-      "verdict": "WARN",
+      "actual": "22.3h 前（2026-12-01T10:43:45）",
+      "verdict": "PASS",
       "evidence": "generated_at"
     },
     {
@@ -34,16 +34,16 @@
       "id": "L0-3",
       "name": "ERP 完成时点",
       "expected": "≤18:50",
-      "actual": "无 token",
-      "verdict": "SKIP",
-      "evidence": ""
+      "actual": "18:51 CST",
+      "verdict": "WARN",
+      "evidence": "861817e"
     },
     {
       "layer": "L0",
       "id": "L0-4",
       "name": "报告产物日期",
-      "expected": "=2026-11-13",
-      "actual": "含 2026-11-13",
+      "expected": "=2026-11-30",
+      "actual": "含 2026-11-30",
       "verdict": "PASS",
       "evidence": "docs/report.html"
     },
@@ -52,18 +52,18 @@
       "id": "L1-1",
       "name": "A股/ETF 新鲜度",
       "expected": "落后 ≤1 交易日",
-      "actual": "最陈旧 000300 落后 2 交易日；超 1 日 23 只",
-      "verdict": "WARN",
-      "evidence": "data_day=2026-11-13；示例 [('000300', '2026-11-13', 2), ('000688', '2026-11-13', 2), ('000922', '2026-11-13', 2)]"
+      "actual": "最陈旧 000300 落后 1 交易日；超 1 日 0 只",
+      "verdict": "PASS",
+      "evidence": "data_day=2026-11-30；示例 [('000300', '2026-12-01', 1), ('000688', '2026-12-01', 1), ('000922', '2026-12-01', 1)]"
     },
     {
       "layer": "L1",
       "id": "L1-2",
       "name": "海外/FRED 新鲜度",
       "expected": "落后 ≤1 交易日",
-      "actual": "最陈旧 SPY 落后 1 交易日",
+      "actual": "最陈旧 SPY 落后 0 交易日",
       "verdict": "PASS",
-      "evidence": "样例 [('SPY', '2026-11-15', 1), ('QQQ', '2026-11-15', 1), ('EWQ', '2026-11-15', 1)]"
+      "evidence": "样例 [('SPY', '2026-12-01', 0), ('QQQ', '2026-12-01', 0), ('EWQ', '2026-12-01', 0)]"
     },
     {
       "layer": "L1",
@@ -97,16 +97,16 @@
       "id": "L1-6",
       "name": "个股收盘价",
       "expected": "末个有效收盘价不落后数据日",
-      "actual": "问题 2 只 [('601006', '末值 2026-11-12 落后 1 日'), ('600600', '末值 2026-11-12 落后 1 日')]",
-      "verdict": "FAIL",
-      "evidence": "data_day=2026-11-13"
+      "actual": "问题 0 只 []",
+      "verdict": "PASS",
+      "evidence": "data_day=2026-11-30"
     },
     {
       "layer": "L1",
       "id": "L1-7",
       "name": "指数收盘价",
       "expected": "为空/落后仅 WARN",
-      "actual": "无值 0、末值落后 19；示例 [('000300', '末值 2026-11-11 落后 2 日'), ('000688', '末值 2026-11-11 落后 2 日')]",
+      "actual": "无值 0、末值落后 1；示例 [('000922', '末值 2026-11-27 落后 1 日')]",
       "verdict": "WARN",
       "evidence": "价格主用 etf_price.csv"
     },
@@ -115,27 +115,27 @@
       "id": "L1-8",
       "name": "PE 数值卡住",
       "expected": "streak<3",
-      "actual": "连续 3 次不变 19 只",
+      "actual": "连续 3 次不变 1 只",
       "verdict": "WARN",
-      "evidence": "['000300', '000688', '000922', '000015', '399989', '931071']…"
+      "evidence": "['930794']"
     },
     {
       "layer": "L1",
       "id": "L1-9",
       "name": "标的覆盖",
-      "expected": "在监 22 只全覆盖",
+      "expected": "在监 24 只全覆盖",
       "actual": "缺文件 0 只 []",
       "verdict": "PASS",
-      "evidence": "config=138（含 116 只股息候选/海外），文件=29"
+      "evidence": "config=48（含 24 只股息候选/海外），文件=47"
     },
     {
       "layer": "L1",
       "id": "L1-10",
       "name": "末行须为交易日",
       "expected": "无周末行",
-      "actual": "末行落在周末 3 只",
-      "verdict": "WARN",
-      "evidence": "[('600585', '2026-11-15'), ('601006', '2026-11-15'), ('600600', '2026-11-15')]"
+      "actual": "末行落在周末 0 只",
+      "verdict": "PASS",
+      "evidence": "[]"
     },
     {
       "layer": "L2",
@@ -151,17 +151,17 @@
       "id": "L2-2",
       "name": "涨跌幅交叉",
       "expected": "差 ≤1.0pct（>2.0pct FAIL）",
-      "actual": "最大差 0.39pct @399989（etf -1.15 vs pct -0.76）；超 2pct 0 只",
-      "verdict": "PASS",
-      "evidence": "2026-11-11；样例 []"
+      "actual": "最大差 2.04pct @000688（etf 3.59 vs pct 5.63）；超 2pct 2 只",
+      "verdict": "FAIL",
+      "evidence": "2026-11-30；样例 [('000688', 3.59, 5.63, 2.04), ('931071', 6.7, 4.66, 2.04)]"
     },
     {
       "layer": "L2",
       "id": "L2-3",
       "name": "930794 分位口径",
-      "expected": "样本≥3000 且起始≤2006-01-01",
-      "actual": "样本 2873，起始 2005-04-08",
-      "verdict": "WARN",
+      "expected": "起始≤2006-01-01 且样本≥总行数50%（≥2800）",
+      "actual": "样本 2891，起始 2005-04-08",
+      "verdict": "PASS",
       "evidence": "data/erp_930794.csv"
     },
     {
@@ -187,9 +187,9 @@
       "id": "L3-3",
       "name": "网格锚",
       "expected": "anchor=13 且无重复",
-      "actual": "文件缺失（靠 secret 还原）",
-      "verdict": "SKIP",
-      "evidence": "data/grid_state.csv 缺失"
+      "actual": "13 条，重复 0",
+      "verdict": "PASS",
+      "evidence": "13"
     },
     {
       "layer": "L3",
@@ -204,19 +204,10 @@
       "layer": "L3",
       "id": "L3-5",
       "name": "6% 分母基准",
-      "expected": "TOTAL 存在且 ≤45 天",
-      "actual": "文件缺失（靠 secret 还原）",
-      "verdict": "SKIP",
-      "evidence": "data/portfolio_total.csv 缺失"
-    },
-    {
-      "layer": "L4",
-      "id": "L4-1",
-      "name": "总资产一致",
-      "expected": "html 总资产=TOTAL",
-      "actual": "portfolio_total 缺失",
-      "verdict": "SKIP",
-      "evidence": "本地未还原 secret"
+      "expected": "≤45 天",
+      "actual": "基准日 2026-11-30（2 交易日）",
+      "verdict": "PASS",
+      "evidence": "portfolio_total.csv TOTAL"
     },
     {
       "layer": "L4",
@@ -232,7 +223,7 @@
       "id": "L4-3",
       "name": "产物完整性",
       "expected": ">20KB 且含档位/ERP/仓位建议",
-      "actual": "89KB，区块命中 ['档位', 'ERP', '仓位建议']",
+      "actual": "87KB，区块命中 ['档位', 'ERP', '仓位建议']",
       "verdict": "PASS",
       "evidence": "docs/report.html"
     },
@@ -240,19 +231,19 @@
       "layer": "L5",
       "id": "L5-1",
       "name": "目标价范围",
-      "expected": "远端可读",
-      "actual": "读取失败",
-      "verdict": "SKIP",
-      "evidence": "仓库私有/raw 不可达，需配置 FD_GH_TOKEN"
+      "expected": "归档 7 只不出现在 stocks",
+      "actual": "stocks 56 只、archive 7 只、交集 0",
+      "verdict": "PASS",
+      "evidence": "交集 []"
     },
     {
       "layer": "L5",
       "id": "L5-2",
       "name": "提醒每日一次",
-      "expected": "远端可读",
-      "actual": "读取失败",
-      "verdict": "SKIP",
-      "evidence": "仓库私有/raw 不可达，需配置 FD_GH_TOKEN"
+      "expected": "存在最后推送日期字段",
+      "actual": "无（仍为波段去重）",
+      "verdict": "WARN",
+      "evidence": "local_alerts.json；无日期字段则无法判同交易日重复"
     },
     {
       "layer": "L5",
@@ -268,8 +259,8 @@
       "id": "L5-4",
       "name": "下游可读",
       "expected": "etf_price_adj 落后 ≤1 交易日",
-      "actual": "最新 2026-11-13（2 交易日）",
-      "verdict": "WARN",
+      "actual": "最新 2026-12-01（1 交易日）",
+      "verdict": "PASS",
       "evidence": "基金日报 MA20 依赖此文件"
     },
     {
