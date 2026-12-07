@@ -32,7 +32,7 @@ from analysis.dividend_yield_analysis import build_dividend_yield_block
 from analysis.etf_quality import build_etf_quality_block
 from analysis.ma_position import build_ma_position_block
 from grid.grid_plan import build_grid_block
-from report.target_price import build_target_price_suffix
+from report.target_price import build_target_price_suffix, get_target
 
 
 def describe_zone(win_rate, is_stock=False):
@@ -140,6 +140,25 @@ def build_cap_block(code):
     return f"\n**仓位上限检查**：{line}\n> 分母＝全账户 {total:,.0f} 元（市值基准 {asof}{stale}）\n"
 
 
+def cap_short(code):
+    """仪表盘用的 6% 余量短语；缺基准时返回空串。"""
+    pf = _load_portfolio()
+    total = pf.get("TOTAL", {}).get("mv")
+    if not total:
+        return ""
+    me = pf.get(str(code))
+    if not me:
+        etf = _load_etf_map().get(str(code))
+        if etf:
+            me = pf.get(etf)
+    if not me:
+        return ""
+    gap = total * _CAP_RATIO - me["mv"]
+    if gap < 0:
+        return f"6% 已超 {-gap:,.0f} 元"
+    return f"6% 还可加 {gap:,.0f} 元"
+
+
 _STOCK_DIV_PATH = "./data/stock_dividend.csv"
 _STOCK_DIV_CACHE = None
 
@@ -159,41 +178,76 @@ def _load_stock_div():
     return _STOCK_DIV_CACHE
 
 
-def build_dividend_value_block(code, price, bond_yield, pe=None):
-    """个股「分红口径」区块：股息率 = 每股派息TTM / 现价，再与十年国债比利差。
+_STOCK_DIV_THRESHOLD_PTS = 3.0   # 股息率至少高出十年国债 3 个百分点
+_IMPLIED_SPREAD_PTS = 3.0        # 利差隐含价用的同一条门槛（3 个点）
 
-    【2026-11-11】个股不用 ERP 分位做动作依据（周期股盈利崩塌时 PE 会虚高，
-    分位会长期卡在"贵"）。改按用户的分红价值法看「股息率 − 国债」。
-    ★ 阈值暂定、未经回测：≥3 个点便宜 / 1–3 中性 / <1 偏贵。要改先回测再动。
-    """
+
+def stock_dividend_metrics(code, price, bond_yield):
+    """个股分红口径的统一计算：报告区块与仪表盘共用同一份数字。"""
     dps = _load_stock_div().get(str(code))
     if not dps or not price or bond_yield is None:
-        return ""
-    dy = dps / price
-    # 判定与显示绑定同一个值（保留 2 位），否则会出现「显示 +3.00 却判中性」的自相矛盾
-    spread = round((dy - bond_yield) * 100, 2)
-    if spread >= 3:
+        return None
+    dy = dps / float(price)
+    spread = round((dy - float(bond_yield)) * 100, 2)
+    if spread >= _STOCK_DIV_THRESHOLD_PTS:
         verdict = "便宜（可买一档）"
     elif spread >= 1:
         verdict = "中性（只持有）"
     else:
         verdict = "偏贵（考虑减一档）"
-    pe_line = f"| PE(TTM) | {pe:.2f} |\n" if pe else ""
+    implied = dps / (float(bond_yield) + _IMPLIED_SPREAD_PTS / 100)
+    return {"dps": dps, "dy": dy, "spread": spread, "verdict": verdict, "implied": implied}
+
+
+def build_dividend_value_block(code, price, bond_yield, pe=None):
+    """个股主决策块（2026-12-07 起个股整体移出 ERP 分位体系）。
+
+    价格正本按有无作者目标价分档：
+    - 有作者目标价（fd target_price/config.json）→ 作者价为正本，利差只做门槛
+    - 无作者目标价 → 利差隐含价 DPS/(国债+3pt) 作为唯一买入参考，标注「派息不变」假设
+    """
+    m = stock_dividend_metrics(code, price, bond_yield)
+    if not m:
+        return "\n> ⚠️ 分红口径缺数据（每股派息/现价/国债），本次不判定。\n"
+
+    tgt = get_target(code)
+    conflict = ""
+    if tgt and tgt.get("target"):
+        t_price = float(tgt["target"])
+        upd = tgt.get("updated") or ""
+        ver = f"{upd[5:]} 版" if len(upd) >= 10 else "版本未知"
+        dev = (float(price) / t_price - 1) * 100
+        status = (f"已到价（现价低 {abs(dev):.1f}%）" if dev <= 0
+                  else f"未到价（现价高 {dev:.1f}%）")
+        price_line = f"| 买入参考价 | **{t_price:.2f}**（作者目标价，{ver}）{status} |"
+        price_note = "作者目标价＝13 年累计分红 ÷ 总股本；利差只做门槛，不另出价。"
+        if m["spread"] >= _STOCK_DIV_THRESHOLD_PTS and float(price) > t_price:
+            conflict = "\n> ⚠️ 利差已达标但现价高于作者价：以作者价为准，不到价不买。\n"
+        elif m["spread"] < 1 and float(price) <= t_price:
+            conflict = "\n> ⚠️ 已到作者价，但利差 < 1 个点：以利差为准，不买。\n"
+    else:
+        price_line = (f"| 买入参考价（利差隐含） | **{m['implied']:.2f}**"
+                      f"（DPS {m['dps']:.3f} ÷ （国债 + {_IMPLIED_SPREAD_PTS:.0f}pt）） |")
+        price_note = "该只没有作者目标价，利差隐含价是唯一价格来源，假设每股派息不变。"
+
+    pe_line = f"| PE(TTM)（仅参考） | {pe:.2f} |\n" if pe else ""
     return f"""
-<details>
-<summary>分红口径（个股看这个，ERP 分位不作动作依据）</summary>
+---
+### 分红口径（个股唯一决策依据）
 
 | 指标 | 数值 |
 |:--|--:|
-{pe_line}| 每股派息TTM | {dps:.4f} 元 |
-| 股息率 | {dy:.2%} |
-| 十年国债 | {bond_yield:.2%} |
-| **股息率 − 国债** | **{spread:+.2f} 个点** |
+{pe_line}| 每股派息 TTM | {m['dps']:.4f} 元 |
+| 股息率 | {m['dy']:.2%} |
+| 十年国债 | {float(bond_yield):.2%} |
+| **股息率 − 国债** | **{m['spread']:+.2f} 个点** |
+{price_line}
 
-**分红口径判定：{verdict}**
-> 阈值暂定（≥3 便宜 / 1–3 中性 / <1 偏贵），未经回测验证。
+**分红口径判定：{m['verdict']}**
 
-</details>
+> {price_note}
+> 阈值暂定（≥3 便宜 / 1–3 中性 / <1 偏贵），未经回测验证；ERP 分位已移出个股，不再展示。
+{conflict}
 """
 
 
@@ -463,11 +517,17 @@ def analyze_and_suggest(code, name, prepared_data, summary_list=None):
 
     # 个股「分红口径」区块：股息率 − 国债利差。只对个股（source=baidu）生成。
     dividend_value_block = ""
+    stock_metrics = None
+    stock_price = None
+    stock_target = None
     if is_stock:
         try:
             _bond_last = df.dropna(subset=['Bond_Yield_10Y'])['Bond_Yield_10Y'].iloc[-1]
             _pe = float(df['PE'].dropna().iloc[-1]) if df['PE'].notna().any() else None
             _px = float(price_series.iloc[-1]) if price_series is not None and len(price_series) else None
+            stock_metrics = stock_dividend_metrics(code, _px, float(_bond_last))
+            stock_price = _px
+            stock_target = get_target(code)
             dividend_value_block = build_dividend_value_block(
                 code, _px, float(_bond_last), _pe
             )
@@ -487,7 +547,10 @@ def analyze_and_suggest(code, name, prepared_data, summary_list=None):
     # 单只 6% 仓位上限检查：分母＝全账户总资产（月度复盘解析），分子＝该只市值
     cap_block = build_cap_block(code) if holding else ""
 
-    if holding:
+    if holding and is_stock:
+        # 个股（2026-12-07）：ERP 分位区块、评级、趋势斜率全部移出，分红口径打头
+        md = f"""{header_block}{dividend_value_block}{cap_block}{grid_block}{sentiment_block}{ma_position_block}"""
+    elif holding:
         md = f"""{header_block}{position_block}{cap_block}{grid_block}{dividend_value_block}{target_suffix}{unified_block}{trend_block}{sentiment_block}{dividend_block}{ma_position_block}{etf_block}{shiller_block}"""
     else:
         # 观察池：不逐只展开模块，只保留一行估值摘要，降低报告长度
@@ -537,6 +600,15 @@ def analyze_and_suggest(code, name, prepared_data, summary_list=None):
             "action_sentence": action_sentence,
             "stale_flag": stale_flag,
             "stale_note": freshness_note,
+            "is_stock": is_stock,
+            "stock_price": stock_price,
+            "div_dps": stock_metrics["dps"] if stock_metrics else None,
+            "div_yield": stock_metrics["dy"] if stock_metrics else None,
+            "div_spread": stock_metrics["spread"] if stock_metrics else None,
+            "div_verdict": stock_metrics["verdict"] if stock_metrics else None,
+            "div_implied": stock_metrics["implied"] if stock_metrics else None,
+            "author_target": float(stock_target["target"]) if stock_target and stock_target.get("target") else None,
+            "cap_short": cap_short(code) if holding else "",
         })
 
     return md

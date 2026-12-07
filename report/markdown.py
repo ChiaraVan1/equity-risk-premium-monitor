@@ -51,6 +51,31 @@ def _is_actionable(r):
     return exit_hit or profit_hit
 
 
+_STOCK_GROUP_TITLE = "📌 分红股（股息率 − 国债）"
+
+
+def _stock_line(r, with_spread=True):
+    """个股一行：股息率 · 利差 · 判定 · 买入价 · 6% 余量。ERP 分位不出现。"""
+    if r.get("div_yield") is None:
+        return "📌 " + r["name"] + " · 分红口径缺数据"
+    parts = ["📌 " + r["name"], "股息率 %.2f%%" % (r["div_yield"] * 100)]
+    if with_spread:
+        parts.append("利差 %+.2f 个点" % r["div_spread"])
+    parts.append(r.get("div_verdict", "─"))
+    px = r.get("stock_price")
+    tgt = r.get("author_target")
+    if tgt:
+        parts.append("作者价 %.2f" % tgt)
+        if px:
+            dev = (px / tgt - 1) * 100
+            parts.append("已到价，低 %.1f%%" % abs(dev) if dev <= 0 else "未到价，高 %.1f%%" % dev)
+    elif r.get("div_implied"):
+        parts.append("利差隐含价 %.2f" % r["div_implied"])
+    if r.get("cap_short"):
+        parts.append(r["cap_short"])
+    return " · ".join(parts)
+
+
 def build_summary_block(summary_list: list, output_format: str = "html") -> str:
     """生成决策仪表盘。"""
     if not summary_list:
@@ -58,9 +83,11 @@ def build_summary_block(summary_list: list, output_format: str = "html") -> str:
 
     date_str = datetime.now().strftime("%Y-%m-%d")
 
-    alerted = [r for r in summary_list if _is_actionable(r)]
-    unalerted = [r for r in summary_list if not _is_actionable(r)]
-    stale_list = [r for r in summary_list if r.get("stale_flag") == "⚠️"]
+    stock_list = [r for r in summary_list if r.get("is_stock")]
+    etf_list = [r for r in summary_list if not r.get("is_stock")]
+    alerted = [r for r in etf_list if _is_actionable(r)]
+    unalerted = [r for r in etf_list if not _is_actionable(r)]
+    stale_list = [r for r in etf_list if r.get("stale_flag") == "⚠️"]
 
     zone_groups = [
         ("🟢 极度低估", lambda z: z.startswith("🟢 极度低估")),
@@ -139,6 +166,11 @@ def build_summary_block(summary_list: list, output_format: str = "html") -> str:
                     obs_line = r.get("exit_message", "")
                     if obs_line:
                         lines.append(f"\n　{obs_line}")
+
+        if stock_list:
+            lines.append(f"\n**{_STOCK_GROUP_TITLE} ({len(stock_list)})**")
+            for r in stock_list:
+                lines.append(f"\n{_stock_line(r)}")
         return "\n".join(lines) + "\n\n---\n"
 
     else:
@@ -210,6 +242,16 @@ def build_summary_block(summary_list: list, output_format: str = "html") -> str:
                             f'<td colspan="2" class="col-action" style="color:#8b949e;">{obs_line}</td>'
                             f'</tr>'
                         )
+        if stock_list:
+            rows_html.append(f'<tr><td colspan="3" class="section-header">{_STOCK_GROUP_TITLE}</td></tr>')
+            for r in stock_list:
+                sp = "" if r.get("div_spread") is None else ("%+.2f 个点" % r["div_spread"])
+                body = _stock_line(r, with_spread=False).split(" · ", 1)[-1]
+                rows_html.append(
+                    f'<tr><td class="col-name">📌 {r["name"]}</td>'
+                    f'<td class="col-pos">{sp}</td>'
+                    f'<td class="col-action">{body}</td></tr>'
+                )
         table_html = '<table class="dashboard-table">\n' + "\n".join(rows_html) + "\n</table>"
         return f"{header}\n\n{table_html}\n\n---\n"
 

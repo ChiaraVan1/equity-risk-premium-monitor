@@ -19,6 +19,19 @@ report/erp_chart.py
 """
 import os
 import sys
+import json
+
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _stock_codes():
+    """个股（source=baidu）代码：2026-12-07 起不参与 ERP 分位比较，条形图里剔除。"""
+    try:
+        cfg = json.load(open(os.path.join(_REPO, "config.json"), encoding="utf-8"))
+        return {str(i["code"]) for i in cfg.get("indices", []) if i.get("source") == "baidu"}
+    except Exception:
+        return set()
+
 
 # 保证能从仓库根目录 import 相对内容
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -45,10 +58,13 @@ def load_erp_percentiles(data_dir: str = "./data") -> list[dict]:
     import csv
 
     items = []
+    skip = _stock_codes()
     for fname in sorted(os.listdir(data_dir)):
         if not (fname.startswith("erp_") and fname.endswith(".csv")):
             continue
         code = fname[4:-4]
+        if code in skip:
+            continue
         path = os.path.join(data_dir, fname)
         try:
             with open(path, encoding="utf-8-sig") as f:

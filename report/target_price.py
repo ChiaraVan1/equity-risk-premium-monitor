@@ -52,6 +52,17 @@ def build_target_price_suffix(code, price, zone_pct=None):
     return s
 
 
+def get_target(code):
+    """按代码取单只目标价（含顶层 updated），没有返回 None。"""
+    d = _load()
+    t = (d.get("stocks") or {}).get(str(code))
+    if not t:
+        return None
+    out = dict(t)
+    out["updated"] = d.get("updated")
+    return out
+
+
 def target_meta():
     d = _load()
     return {"updated": d.get("updated"), "count": len(d.get("stocks") or {})}
