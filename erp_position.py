@@ -614,6 +614,46 @@ def analyze_and_suggest(code, name, prepared_data, summary_list=None):
     return md
 
 
+def build_candidate_price_block() -> str:
+    """候选池（payback_candidate=true，非持仓）价位表。
+
+    候选池被正文过滤器剔掉（见 main 里 _cand 段），所以它们的价位在报告里从来没露过面。
+    日报只在「到价那一刻」报一次，看不到「还差几个点」——这张表补的就是这个空档。
+    价位读取 fd 正本缓存（data/stock_target_price.json），不读 config.json 里已标
+    _deprecated 的旧字段，避免第二份数值正本。
+    """
+    from report.target_price import get_target, target_meta
+    rows = []
+    for it in ALL_INDICES:
+        if not it.get("payback_candidate"):
+            continue
+        code = str(it["code"])
+        t = get_target(code)
+        if not t or not t.get("target"):
+            continue
+        ps = load_etf_price_series(code)
+        if ps is None or len(ps) == 0:
+            continue
+        px, tgt = float(ps.iloc[-1]), float(t["target"])
+        if tgt <= 0:
+            continue
+        rows.append({"name": t.get("name") or it.get("name") or code,
+                     "price": px, "target": tgt, "gap": (px / tgt - 1) * 100})
+    if not rows:
+        return ""
+    rows.sort(key=lambda r: r["gap"])
+    upd = (target_meta().get("updated") or "")
+    ver = f"{upd[5:]} 版" if len(upd) >= 10 else "版本未知"
+    lines = [f"### 🎯 候选池价位（{len(rows)} 只非持仓，正本 {ver}）", ""]
+    for r in rows:
+        if r["gap"] <= 0:
+            lines.append(f"- 🟢 {r['name']} {r['price']:.2f} / {r['target']:.2f} → 已到价（低 {abs(r['gap']):.1f}%）")
+        else:
+            lines.append(f"- {r['name']} {r['price']:.2f} / {r['target']:.2f} → 还差 {r['gap']:.1f}%")
+    lines += ["", "> 价位正本＝基金日报 target_price/config.json；此表只回答「离买点多远」，命中与否则由日报判定。", ""]
+    return "\n".join(lines)
+
+
 def build_price_meta_summary() -> str:
     """报告头用：未复权价与前后复权价的最新日期各自可见。
 
@@ -672,6 +712,10 @@ if __name__ == "__main__":
         reduce_alert = build_reduce_alert_block(summary_list)
         if reduce_alert:
             full_md = reduce_alert + full_md
+        # 候选池价位（非持仓）放在网页正文最前，微信里接在仪表盘后面
+        cand_block = build_candidate_price_block()
+        if cand_block:
+            full_md = cand_block + full_md
             print(f"\n⚠️ 有 {reduce_alert.count(chr(10) + '- ')} 只持仓 ERP 分位低于 25%")
         price_meta = build_price_meta_summary()
 
@@ -699,7 +743,7 @@ if __name__ == "__main__":
 
         report_url = "https://chiaravan1.github.io/equity-risk-premium-monitor/report.html"
         summary_md = build_summary_block(summary_list, output_format="markdown")
-        wechat_md = summary_md
+        wechat_md = (summary_md + "\n\n" + cand_block) if cand_block else summary_md
         if erp_chart_url:
             wechat_md = f"![各标的ERP概览]({erp_chart_url})\n\n{wechat_md}"
         wechat_md = f"{wechat_md}\n\n📄 [查看完整报告]({report_url})"
