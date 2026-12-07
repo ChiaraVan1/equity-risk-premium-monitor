@@ -527,7 +527,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 6.0,
-      "gap_pct": -8.7
+      "gap_pct": -8.7,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "603833",
@@ -542,7 +544,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 28.0,
-      "gap_pct": 5.6
+      "gap_pct": 5.6,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "603365",
@@ -557,7 +561,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 14.89,
-      "gap_pct": 7.8
+      "gap_pct": 7.8,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "600987",
@@ -572,7 +578,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 6.17,
-      "gap_pct": 9.1
+      "gap_pct": 9.1,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "600612",
@@ -587,7 +595,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 29.0,
-      "gap_pct": 9.5
+      "gap_pct": 9.5,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "002555",
@@ -602,7 +612,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 13.11,
-      "gap_pct": 14.2
+      "gap_pct": 14.2,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "603444",
@@ -617,7 +629,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 277.78,
-      "gap_pct": 18.4
+      "gap_pct": 18.4,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "600398",
@@ -632,7 +646,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 5.2,
-      "gap_pct": 20.4
+      "gap_pct": 20.4,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "603277",
@@ -647,7 +663,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 8.14,
-      "gap_pct": 23.3
+      "gap_pct": 23.3,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "603886",
@@ -662,7 +680,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 10.0,
-      "gap_pct": 23.3
+      "gap_pct": 23.3,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "603511",
@@ -677,7 +697,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 8.66,
-      "gap_pct": 23.8
+      "gap_pct": 23.8,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "002027",
@@ -692,7 +714,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 4.57,
-      "gap_pct": 24.1
+      "gap_pct": 24.1,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "002345",
@@ -707,7 +731,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 6.75,
-      "gap_pct": 24.4
+      "gap_pct": 24.4,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "000848",
@@ -722,7 +748,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 6.67,
-      "gap_pct": 25.2
+      "gap_pct": 25.2,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "601928",
@@ -737,7 +765,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 7.47,
-      "gap_pct": 25.2
+      "gap_pct": 25.2,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "002563",
@@ -752,7 +782,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 4.83,
-      "gap_pct": 26.9
+      "gap_pct": 26.9,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "002737",
@@ -767,7 +799,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 9.3,
-      "gap_pct": 27.4
+      "gap_pct": 27.4,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     },
     {
       "code": "603515",
@@ -782,7 +816,9 @@
       "pe_source": "baidu_stock",
       "payback_candidate": true,
       "target_price": 11.44,
-      "gap_pct": 27.9
+      "gap_pct": 27.9,
+      "_deprecated": true,
+      "_deprecated_note": "价位正本已迁到 fund-daily-report/target_price/config.json（2026-12-07，见 D18/T2-A）；此处数值仅留作口径漂移对照，代码不再读取"
     }
   ]
 }
