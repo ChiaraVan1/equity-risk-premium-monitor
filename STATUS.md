@@ -47,6 +47,7 @@ STATUS.md — 跨 session 运行记忆
 ## 变更日志
 
 | 日期 | 变更 |
+| 2026-12-08 CST | 删除 `backtest/`（backtest_grid / backtest_stoploss / backtest_check 与 results/），回测口径统一到 `fund-daily-report` 仓 `backtest/lt/`；本仓只算分位与仓位 |
 |---|---|
 | 2026-12-07 CST | 个股移出 ERP 分位：详情页改「分红口径」唯一决策块（股息率−10Y 利差、DPS、作者目标价或利差隐含价、6% 余量），分位块/评级/trend 移出，个股不再上条形图；`build_candidate_price_block()` 给 18 只候选补「距买点」视图；config 18 组旧 target 字段物理删除 |
 | 2026-11-15 CST | akshare 止血：19 只 A 股指数 PE/收盘连续 3 交易日空行。根因 `requirements.txt` 未锁版本，云端每次装新版；1.20.41 起接口批量改名，旧名报 AttributeError 静默断链。锁 `akshare==1.20.40`（旧名保留的最后一版，1.20.43 已缺 ETF 净值与全球快讯），代码不动，新版适配列入待办 |
