@@ -41,6 +41,7 @@ jobs:
         env:
           PORTFOLIO_TOTAL: ${{ secrets.PORTFOLIO_TOTAL }}
           GRID_STATE: ${{ secrets.GRID_STATE }}
+          FD_GH_TOKEN: ${{ secrets.FD_GH_TOKEN }}
         run: |
           mkdir -p data
           if [ -n "$PORTFOLIO_TOTAL" ]; then
@@ -49,9 +50,15 @@ jobs:
           else
             echo "无 PORTFOLIO_TOTAL，该两项将记 SKIP"
           fi
-          if [ -n "$GRID_STATE" ]; then
+          if [ -n "$FD_GH_TOKEN" ]; then
+            curl -sf -H "Authorization: token $FD_GH_TOKEN" \
+              -H "Accept: application/vnd.github.raw" \
+              "https://api.github.com/repos/ChiaraVan1/fund-daily-report/contents/config/grid_state.csv" \
+              -o data/grid_state.csv && echo "grid_state.csv 已从 fd 仓拉取" || true
+          fi
+          if [ ! -s data/grid_state.csv ] && [ -n "$GRID_STATE" ]; then
             printf '%s\n' "$GRID_STATE" > data/grid_state.csv
-            echo "grid_state.csv 已还原"
+            echo "grid_state.csv 已回退 Secret 还原"
           fi
 
       - name: 核验

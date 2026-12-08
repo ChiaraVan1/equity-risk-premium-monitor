@@ -56,17 +56,28 @@ jobs:
           sudo apt-get install -y fonts-noto-cjk
           python3 -m pip install --upgrade pip
           python3 -m pip install -r requirements.txt
-      # 4. 还原网格档位表的成本数据（存于 Secret，不进仓库、不在公开代码里）
+      # 4. 还原网格档位成本表：主本落库在 private 仓 fund-daily-report/config/grid_state.csv
+      #    （改成本/成交价只改那一行并 commit，无需动 Secret）；拉取失败回退 Secret GRID_STATE
       - name: Restore grid state
         env:
+          FD_GH_TOKEN: ${{ secrets.FD_GH_TOKEN }}
           GRID_STATE: ${{ secrets.GRID_STATE }}
         run: |
           mkdir -p data
-          if [ -n "$GRID_STATE" ]; then
+          if [ -n "$FD_GH_TOKEN" ]; then
+            curl -sf -H "Authorization: token $FD_GH_TOKEN" \
+              -H "Accept: application/vnd.github.raw" \
+              "https://api.github.com/repos/ChiaraVan1/fund-daily-report/contents/config/grid_state.csv" \
+              -o data/grid_state.csv && echo "已从 fd 仓拉取档位主本" || true
+          fi
+          if [ ! -s data/grid_state.csv ] && [ -n "$GRID_STATE" ]; then
             printf '%s\n' "$GRID_STATE" > data/grid_state.csv
-            echo "已还原 $(($(wc -l < data/grid_state.csv) - 1)) 只的成本数据"
+            echo "fd 仓拉取失败，已回退 Secret GRID_STATE"
+          fi
+          if [ -s data/grid_state.csv ]; then
+            echo "档位成本 $(($(wc -l < data/grid_state.csv) - 1)) 只（含 last_buy 基准）"
           else
-            echo "GRID_STATE 未配置，跳过网格档位"
+            echo "GRID_STATE 与 fd 仓均不可用，跳过网格档位"
           fi
       # 4b. 还原全账户总资产基准（6% 上限检查的分母；同样存 Secret，不进仓库）
       - name: Restore portfolio total
