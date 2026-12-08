@@ -575,8 +575,11 @@ def layer_L3(c):
             rows = list(csv.DictReader(f))
         codes = [r.get("code") or r.get("etf_code") for r in rows]
         dup = len(codes) - len(set(codes))
-        c.add("L3", "L3-3", "网格锚", "anchor=13 且无重复",
-              f"{len(rows)} 条，重复 {dup}", "WARN" if dup else "PASS", str(len(rows)))
+        no_lb = sum(1 for r in rows if not (r.get("last_buy") or "").strip())
+        st = "WARN" if (dup or no_lb) else "PASS"
+        c.add("L3", "L3-3", "网格锚", "anchor=13 且无重复，last_buy 建议齐",
+              f"{len(rows)} 条，重复 {dup}，缺 last_buy {no_lb}", st,
+              f"缺 last_buy 会从首笔 anchor 起算档位；{len(rows)} 条")
 
     # L3-4 单档定额：源码常量
     ep = os.path.join(ROOT, "erp_position.py")

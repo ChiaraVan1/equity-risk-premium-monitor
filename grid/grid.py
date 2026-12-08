@@ -36,8 +36,13 @@ def cur_step():
 
 
 def level_count(step):
-    """档数（含第 1 档＝成本本身），使最深一档刚好落在 −DEPTH_PCT%"""
-    return int(round(DEPTH_PCT / step)) + 1
+    """档数（含第 1 档＝基准本身）。等比递减，直到跌破 −DEPTH_PCT%。"""
+    r = 1 - step / 100.0
+    target = 1 - DEPTH_PCT / 100.0
+    n = 1
+    while r ** n > target:
+        n += 1
+    return n + 1
 
 
 def _stock_price(code):
@@ -75,11 +80,13 @@ def build():
             continue
 
         anchor = float(anchor)
-        # 下一买点：从成本往下，找第一个低于现价的档位（不依赖「已买几档」）
+        lb = r.get("last_buy")
+        base = float(lb) if lb is not None and pd.notna(lb) else anchor
+        # 下一买点：从基准往下，找第一个低于现价的档位（不依赖「已买几档」）
         step = cur_step()
         trig, nxt = None, None
         for k in range(level_count(step)):
-            lvl = anchor * (1 - step * k / 100.0)
+            lvl = base * (1 - step / 100.0) ** k
             if price is None or lvl < price:
                 trig, nxt = lvl, k + 1
                 break
@@ -90,7 +97,7 @@ def build():
             note = "高于成本，跌回成本才加仓"
         else:
             note = "距上一档已跌破，等这条线"
-        rows.append({"name": name, "code": code, "anchor": anchor,
+        rows.append({"name": name, "code": code, "anchor": anchor, "base": base,
                      "next_no": nxt, "trigger": trig, "price": price, "gap": gap, "note": note})
     return rows, asof
 
@@ -133,7 +140,7 @@ def _gold_context():
 
 def render(rows, asof):
     lines = [f"# 档位表 · 截至 {asof}（档距 {cur_step():g}%，最深 −{DEPTH_PCT:g}%；当日收盘价）", "",
-             "| 标的 | 成本 | 现价 | 相对成本 | 下一买点 | 还差 | 说明 |",
+             "| 标的 | 基准 | 现价 | 相对基准 | 下一买点 | 还差 | 说明 |",
              "|---|---|---|---|---|---|---|"]
     for r in rows:
         if r["anchor"] is None:
@@ -141,10 +148,11 @@ def render(rows, asof):
             lines.append(f"| {r['name']} | — | {price} | — | — | — | 待填成本 |")
             continue
         price = "—" if r["price"] is None else f"{r['price']:.4f}"
-        rel = "—" if r["price"] is None else f"{(r['price']/r['anchor']-1)*100:+.1f}%"
+        b = r.get("base") or r["anchor"]
+        rel = "—" if r["price"] is None else f"{(r['price']/b-1)*100:+.1f}%"
         trig = "—" if r["trigger"] is None else f"{r['trigger']:.4f}（第 {r['next_no']} 档）"
         gap = "—" if r["gap"] is None else f"{r['gap']:+.1f}%"
-        lines.append(f"| {r['name']} | {r['anchor']:.4f} | {price} | {rel} | {trig} | {gap} | {r['note']} |")
+        lines.append(f"| {r['name']} | {b:.4f} | {price} | {rel} | {trig} | {gap} | {r['note']} |")
     return "\n".join(lines) + _gold_context()
 
 

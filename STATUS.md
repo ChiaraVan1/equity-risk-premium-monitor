@@ -10,11 +10,12 @@ STATUS.md — 跨 session 运行记忆
 - [ ] 成本回撤 −15%：只在报告打标志，不接交易链
 - [ ] 个股价复权：现用不复权（与券商成本同口径），除权日回撤/均线信号可能失真
 
-### P0.6 档位口径（2026-11-27 已落地）
+### P0.6 档位口径（2026-11-27 落地 10%，2026-12-08 改等比）
 
-- [x] 档距统一到 10%：`grid/grid.py`、`grid/grid_plan.py` 的 `STEP` 由 5.0 改 10.0；档数不写死，按 `DEPTH_PCT=40` 反推（10%→5 档）
-- [x] 回归脚本 `grid/grid_check.py`：A1 深度一致 / A2 档数一致 / A3 不跳档 / A4 单调，13 只在 5%/10%/20% 档距下全 PASS
-- [ ] 云端 Secret `GRID_STATE` 无需改（只存 anchor，不含档距）；下次日报 18:30 跑出来即为 10% 口径，当日核对一次
+- [x] 档距统一到 10%：`grid/grid.py`、`grid/grid_plan.py` 的 `STEP` 由 5.0 改 10.0
+- [x] 2026-12-08 等差→等比：第 n 档 = `基准 ×(1−10%)^(n−1)`，基准取 `last_buy`（上次成交价，缺省回落 `anchor`）；档数由 −40% 反推，等比 10% 为 6 档（最深 −40.95%）
+- [x] 回归脚本 `grid/grid_check.py`：A1 深度 / A2 档数 / A3 不跳档 / A4 单调；无 `grid_state` 时用合成基准价（1.0、3.36）自检，当前 PASS
+- [ ] 云端 Secret `GRID_STATE` 需补 `last_buy` 列（不补也能跑，档位会从首笔 `anchor` 起算，与已成交档数不符）
 - [ ] 手动在桌面留一份新档位表，替换 2026-11-12 那份 5% 版
 
 ### T1–T5 双仓待办（2026-12-07 状态）
@@ -47,6 +48,7 @@ STATUS.md — 跨 session 运行记忆
 ## 变更日志
 
 | 日期 | 变更 |
+| 2026-12-08 CST | 档位引擎等差→等比（定稿）：`grid/grid.py` 与 `grid/grid_plan.py` 第 n 档改为 `基准 ×(1−10%)^(n−1)`，基准取 `last_buy`（最近一次成交价，缺省回落 `anchor`）；10% 档距档数由 5 改 6（最深 −40.95%）；`grid/grid_check.py` 四条断言按等比重写，且无 `grid_state` 时用合成基准价自检公式；README「仓位框架」段删掉已废止的冻结锚/等差说明，改为正式等比口径与选型依据；`grid_state.csv` 新增 `last_buy` 列（云端 Secret 旧表不补列也能跑）。依据：fd 仓同口径等差 vs 等比对照，等比 1/2/3 年高 0.4/0.6/0.9 点、平均成本低 0.5 点，且等差深档价格归零失效 |
 | 2026-12-08 CST | 删除 `backtest/`（backtest_grid / backtest_stoploss / backtest_check 与 results/），回测口径统一到 `fund-daily-report` 仓 `backtest/lt/`；本仓只算分位与仓位 |
 |---|---|
 | 2026-12-07 CST | 个股移出 ERP 分位：详情页改「分红口径」唯一决策块（股息率−10Y 利差、DPS、作者目标价或利差隐含价、6% 余量），分位块/评级/trend 移出，个股不再上条形图；`build_candidate_price_block()` 给 18 只候选补「距买点」视图；config 18 组旧 target 字段物理删除 |

@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""网格档位：按固定成本价 + 等差 10% 档位，算出"下一买点"。
+"""网格档位：按「上一次买入价」+ 等比 10% 档位，算出"下一买点"。
 
 数据来源
-  成本价：data/grid_state.csv（code, name, anchor）—— 本地手填；云端由 Secret GRID_STATE 还原
+  基准价：data/grid_state.csv（code, name, anchor[, last_buy]）—— 本地手填；云端由 Secret GRID_STATE 还原
+         last_buy = 最近一次买入成交价；缺省时回落到 anchor（首笔买入价）
   现价：data/etf_price.csv 最后一个交易日（不复权实际价，与券商成本同口径）
 
-口径
-  第 1 档 = 成本价本身，第 n 档 = 成本 × (1 − 档距×(n−1))，档距默认 10%，最深档 −40%
-  成本价冻结，成交不改锚；价格跌到哪条线就买哪档
+口径（2026-12-08 定稿，等比）
+  第 1 档 = 基准价本身（已成交），第 n 档 = 基准 × (1 − 档距)^(n−1)，档距默认 10%
+  → 相对基准 −10% / −19% / −27.1% / −34.4% / −40.95%
+  成交后基准更新为最新成交价（不是冻结首笔），故为等比而非等差
 """
 
 import os
@@ -27,7 +29,13 @@ def cur_step():
 
 
 def level_count(step):
-    return int(round(DEPTH_PCT / step)) + 1
+    """含第 1 档（基准价本身）的总档数。等比递减，直到跌破 −DEPTH_PCT%。"""
+    r = 1 - step / 100.0
+    target = 1 - DEPTH_PCT / 100.0
+    n = 1
+    while r ** n > target:
+        n += 1
+    return n + 1
 
 _state_cache = None
 _price_cache = None
@@ -42,11 +50,14 @@ def load_state():
         return _state_cache
     try:
         df = pd.read_csv(STATE, dtype={"code": str})
-        _state_cache = {
-            str(r["code"]): float(r["anchor"])
-            for _, r in df.iterrows()
-            if pd.notna(r.get("anchor"))
-        }
+        _state_cache = {}
+        for _, r in df.iterrows():
+            if pd.isna(r.get("anchor")):
+                continue
+            base = r.get("last_buy")
+            if base is None or pd.isna(base):
+                base = r["anchor"]
+            _state_cache[str(r["code"])] = float(base)
     except Exception:
         _state_cache = {}
     return _state_cache
@@ -90,7 +101,7 @@ def next_buy_point(code):
         return None
     step = cur_step()
     for k in range(level_count(step)):
-        level = anchor * (1 - step * k / 100.0)
+        level = anchor * (1 - step / 100.0) ** k
         if level < price:
             return level, k + 1, (level / price - 1) * 100
     return None
@@ -105,9 +116,7 @@ def build_grid_block(code):
     if not nxt:
         return ""
     level, n, gap = nxt
-    if n == 1:
-        return f"**网格档位**：现价高于成本 {anchor:.4f}，跌回成本才加仓\n\n"
-    return f"**网格档位**：成本 {anchor:.4f} · 下一买点 {level:.4f}（第 {n} 档，还差 {abs(gap):.1f}%）\n\n"
+    return f"**网格档位**：基准 {anchor:.4f}（上次成交价） · 下一买点 {level:.4f}（第 {n} 档，还差 {abs(gap):.1f}%）\n\n"
 
 
 if __name__ == "__main__":
