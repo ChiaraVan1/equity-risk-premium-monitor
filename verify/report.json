@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generated_at": "2026-12-02 17:00:22",
-    "data_day": "2026-11-30"
+    "generated_at": "2026-12-08 18:03:06",
+    "data_day": "2026-12-04"
   },
-  "verdict": "FAIL",
+  "verdict": "WARN",
   "counts": {
-    "PASS": 23,
-    "WARN": 4,
-    "FAIL": 1,
+    "PASS": 26,
+    "WARN": 2,
+    "FAIL": 0,
     "SKIP": 1
   },
   "items": [
@@ -18,14 +18,14 @@
       "expected": "conclusion=success",
       "actual": "成功 1 / 异常 0",
       "verdict": "PASS",
-      "evidence": "run ids: [46627273014]"
+      "evidence": "run ids: [47800829343]"
     },
     {
       "layer": "L0",
       "id": "L0-2",
       "name": "校验器自身在跑",
       "expected": "≤26h",
-      "actual": "22.3h 前（2026-12-01T10:43:45）",
+      "actual": "23.3h 前（2026-12-07T10:44:17）",
       "verdict": "PASS",
       "evidence": "generated_at"
     },
@@ -34,16 +34,16 @@
       "id": "L0-3",
       "name": "ERP 完成时点",
       "expected": "≤18:50",
-      "actual": "18:51 CST",
-      "verdict": "WARN",
-      "evidence": "861817e"
+      "actual": "18:02 CST",
+      "verdict": "PASS",
+      "evidence": "da143a1"
     },
     {
       "layer": "L0",
       "id": "L0-4",
       "name": "报告产物日期",
-      "expected": "=2026-11-30",
-      "actual": "含 2026-11-30",
+      "expected": "=2026-12-04",
+      "actual": "含 2026-12-04",
       "verdict": "PASS",
       "evidence": "docs/report.html"
     },
@@ -54,7 +54,7 @@
       "expected": "落后 ≤1 交易日",
       "actual": "最陈旧 000300 落后 1 交易日；超 1 日 0 只",
       "verdict": "PASS",
-      "evidence": "data_day=2026-11-30；示例 [('000300', '2026-12-01', 1), ('000688', '2026-12-01', 1), ('000922', '2026-12-01', 1)]"
+      "evidence": "data_day=2026-12-04；示例 [('000300', '2026-12-07', 1), ('000688', '2026-12-07', 1), ('000922', '2026-12-07', 1)]"
     },
     {
       "layer": "L1",
@@ -63,7 +63,7 @@
       "expected": "落后 ≤1 交易日",
       "actual": "最陈旧 SPY 落后 0 交易日",
       "verdict": "PASS",
-      "evidence": "样例 [('SPY', '2026-12-01', 0), ('QQQ', '2026-12-01', 0), ('EWQ', '2026-12-01', 0)]"
+      "evidence": "样例 [('SPY', '2026-12-07', 0), ('QQQ', '2026-12-07', 0), ('EWQ', '2026-12-07', 0)]"
     },
     {
       "layer": "L1",
@@ -99,15 +99,15 @@
       "expected": "末个有效收盘价不落后数据日",
       "actual": "问题 0 只 []",
       "verdict": "PASS",
-      "evidence": "data_day=2026-11-30"
+      "evidence": "data_day=2026-12-04"
     },
     {
       "layer": "L1",
       "id": "L1-7",
       "name": "指数收盘价",
       "expected": "为空/落后仅 WARN",
-      "actual": "无值 0、末值落后 1；示例 [('000922', '末值 2026-11-27 落后 1 日')]",
-      "verdict": "WARN",
+      "actual": "无值 0、末值落后 0；示例 []",
+      "verdict": "PASS",
       "evidence": "价格主用 etf_price.csv"
     },
     {
@@ -151,16 +151,16 @@
       "id": "L2-2",
       "name": "涨跌幅交叉",
       "expected": "差 ≤1.0pct（>2.0pct FAIL）",
-      "actual": "最大差 2.04pct @000688（etf 3.59 vs pct 5.63）；超 2pct 2 只",
-      "verdict": "FAIL",
-      "evidence": "2026-11-30；样例 [('000688', 3.59, 5.63, 2.04), ('931071', 6.7, 4.66, 2.04)]"
+      "actual": "最大差 0.43pct @000688（etf -1.17 vs pct -1.6）；超 2pct 0 只",
+      "verdict": "PASS",
+      "evidence": "2026-12-04；样例 []"
     },
     {
       "layer": "L2",
       "id": "L2-3",
       "name": "930794 分位口径",
       "expected": "起始≤2006-01-01 且样本≥总行数50%（≥2800）",
-      "actual": "样本 2891，起始 2005-04-08",
+      "actual": "样本 2896，起始 2005-04-08",
       "verdict": "PASS",
       "evidence": "data/erp_930794.csv"
     },
@@ -186,10 +186,10 @@
       "layer": "L3",
       "id": "L3-3",
       "name": "网格锚",
-      "expected": "anchor=13 且无重复",
-      "actual": "13 条，重复 0",
+      "expected": "anchor=13 且无重复，last_buy 建议齐",
+      "actual": "13 条，重复 0，缺 last_buy 0",
       "verdict": "PASS",
-      "evidence": "13"
+      "evidence": "缺 last_buy 会从首笔 anchor 起算档位；13 条"
     },
     {
       "layer": "L3",
@@ -205,7 +205,7 @@
       "id": "L3-5",
       "name": "6% 分母基准",
       "expected": "≤45 天",
-      "actual": "基准日 2026-11-30（2 交易日）",
+      "actual": "基准日 2026-12-07（1 交易日）",
       "verdict": "PASS",
       "evidence": "portfolio_total.csv TOTAL"
     },
@@ -223,7 +223,7 @@
       "id": "L4-3",
       "name": "产物完整性",
       "expected": ">20KB 且含档位/ERP/仓位建议",
-      "actual": "87KB，区块命中 ['档位', 'ERP', '仓位建议']",
+      "actual": "80KB，区块命中 ['档位', 'ERP', '仓位建议']",
       "verdict": "PASS",
       "evidence": "docs/report.html"
     },
@@ -259,7 +259,7 @@
       "id": "L5-4",
       "name": "下游可读",
       "expected": "etf_price_adj 落后 ≤1 交易日",
-      "actual": "最新 2026-12-01（1 交易日）",
+      "actual": "最新 2026-12-07（1 交易日）",
       "verdict": "PASS",
       "evidence": "基金日报 MA20 依赖此文件"
     },
