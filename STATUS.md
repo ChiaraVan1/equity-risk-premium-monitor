@@ -48,8 +48,8 @@ STATUS.md — 跨 session 运行记忆
 ## 变更日志
 
 | 日期 | 变更 |
-| 2026-12-08 CST | 档位成本表主本迁移：由 Secret `GRID_STATE` 改落库 `fund-daily-report/config/grid_state.csv`（private 仓，含 `last_buy`）；`daily_trade.yml` 与 `verify.yml` 改为 `FD_GH_TOKEN` + raw API 拉取，Secret 仅作兜底；本地 `data/grid_state.csv` 仍 gitignore。改成本只需改主本一行并 commit |
-| 2026-12-08 CST | 档位引擎等差→等比（定稿）：`grid/grid.py` 与 `grid/grid_plan.py` 第 n 档改为 `基准 ×(1−10%)^(n−1)`，基准取 `last_buy`（最近一次成交价，缺省回落 `anchor`）；10% 档距档数由 5 改 6（最深 −40.95%）；`grid/grid_check.py` 四条断言按等比重写，且无 `grid_state` 时用合成基准价自检公式；README「仓位框架」段删掉已废止的冻结锚/等差说明，改为正式等比口径与选型依据；`grid_state.csv` 新增 `last_buy` 列（云端 Secret 旧表不补列也能跑）。依据：fd 仓同口径等差 vs 等比对照，等比 1/2/3 年高 0.4/0.6/0.9 点、平均成本低 0.5 点，且等差深档价格归零失效 |
+| 2026-12-08 CST | 档位成本表主本迁移：由 Secret `GRID_STATE` 改落库 `fund-daily-report/config/grid_state.csv`（private 仓，字段 code/name/anchor/etf_code）；`daily_trade.yml` 与 `verify.yml` 改为 `FD_GH_TOKEN` + raw API 拉取，Secret 仅作兜底；本地 `data/grid_state.csv` 仍 gitignore。改成本只需改主本一行并 commit |
+| 2026-12-08 CST | 档位引擎等差→等比（定稿）：`grid/grid.py` 与 `grid/grid_plan.py` 第 n 档改为 `anchor ×0.9^k`；基准 `anchor` 按持仓状态两种来源（持仓=券商买入均价，未持仓=分位首触价），定了不改、做 T 不影响；10% 档距档数由 5 改 6（最深 −40.95%）；`grid/grid_check.py` 四条断言按等比重写，且无 `grid_state` 时用合成基准价自检公式；README「仓位框架」段删掉已废止的冻结锚/等差说明，改为正式等比口径与选型依据；`grid_state.csv` 不引入成交价列，档位只依赖冻结的 anchor。依据：fd 仓同口径等差 vs 等比对照，等比 1/2/3 年高 0.4/0.6/0.9 点、平均成本低 0.5 点，且等差深档价格归零失效 |
 | 2026-12-08 CST | 删除 `backtest/`（backtest_grid / backtest_stoploss / backtest_check 与 results/），回测口径统一到 `fund-daily-report` 仓 `backtest/lt/`；本仓只算分位与仓位 |
 |---|---|
 | 2026-12-07 CST | 个股移出 ERP 分位：详情页改「分红口径」唯一决策块（股息率−10Y 利差、DPS、作者目标价或利差隐含价、6% 余量），分位块/评级/trend 移出，个股不再上条形图；`build_candidate_price_block()` 给 18 只候选补「距买点」视图；config 18 组旧 target 字段物理删除 |

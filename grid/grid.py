@@ -80,8 +80,7 @@ def build():
             continue
 
         anchor = float(anchor)
-        lb = r.get("last_buy")
-        base = float(lb) if lb is not None and pd.notna(lb) else anchor
+        base = anchor
         # 下一买点：从基准往下，找第一个低于现价的档位（不依赖「已买几档」）
         step = cur_step()
         trig, nxt = None, None

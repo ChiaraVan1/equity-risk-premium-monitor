@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""网格档位：按「上一次买入价」+ 等比 10% 档位，算出"下一买点"。
+"""网格档位：按「冻结的买入价」+ 等比 10% 档位，算出"下一买点"。
 
 数据来源
-  基准价：data/grid_state.csv（code, name, anchor[, last_buy]）—— 本地手填；云端由 Secret GRID_STATE 还原
-         last_buy = 最近一次买入成交价；缺省时回落到 anchor（首笔买入价）
+  基准价：data/grid_state.csv（code, name, anchor, etf_code）—— 主本在 fund-daily-report/config/grid_state.csv
+         anchor = 本轮买入价（持仓取券商买入均价），冻结不动；做 T 与加仓都不改
   现价：data/etf_price.csv 最后一个交易日（不复权实际价，与券商成本同口径）
 
 口径（2026-12-08 定稿，等比）
   第 1 档 = 基准价本身（已成交），第 n 档 = 基准 × (1 − 档距)^(n−1)，档距默认 10%
   → 相对基准 −10% / −19% / −27.1% / −34.4% / −40.95%
-  成交后基准更新为最新成交价（不是冻结首笔），故为等比而非等差
+  基准冻结，档位是 anchor × 0.9^k 的固定阶梯，不随成交价滚动
 """
 
 import os
@@ -50,14 +50,11 @@ def load_state():
         return _state_cache
     try:
         df = pd.read_csv(STATE, dtype={"code": str})
-        _state_cache = {}
-        for _, r in df.iterrows():
-            if pd.isna(r.get("anchor")):
-                continue
-            base = r.get("last_buy")
-            if base is None or pd.isna(base):
-                base = r["anchor"]
-            _state_cache[str(r["code"])] = float(base)
+        _state_cache = {
+            str(r["code"]): float(r["anchor"])
+            for _, r in df.iterrows()
+            if pd.notna(r.get("anchor"))
+        }
     except Exception:
         _state_cache = {}
     return _state_cache
