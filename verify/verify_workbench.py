@@ -396,14 +396,41 @@ def layer_L1(c, cfg, data_day):
           "WARN" if (idx_bad or idx_soft) else "PASS", "价格主用 etf_price.csv")
 
     # L1-8 PE 卡住
+    # 【2026-12-09 重写】原判据只读 _pe_value_streak.json，而该 streak 是拿 ffill
+    # 后的 combined 比较最后两行——当天行必然等于前一天，streak 每个交易日照样 +1，
+    # 与源是否真卡住无关，930794 因此被误报"连续 22 次不变"（它真实 PE 平均
+    # 每 1.1 行变一次）。现在借助 _pe_asof.json 把两种情况分开：
+    #   ① 源当日未发布：真实 PE 基准日 < CSV 末日 → 正常时点差，不算故障
+    #   ② 真卡住：源已发布到 CSV 末日，但真实 PE 连续 3 次不变 → 才告警
     sp = os.path.join(DATA, "_pe_value_streak.json")
+    asp = os.path.join(DATA, "_pe_asof.json")
+    asof = {}
+    if os.path.exists(asp):
+        try:
+            asof = json.load(open(asp, encoding="utf-8"))
+        except Exception:
+            asof = {}
+
     if os.path.exists(sp):
         try:
             st = json.load(open(sp))
             over = [k for k, v in st.items() if isinstance(v, dict) and v.get("PE", 0) >= 3]
-            c.add("L1", "L1-8", "PE 数值卡住", "streak<3",
-                  f"连续 3 次不变 {len(over)} 只", "WARN" if over else "PASS",
-                  f"{over[:6]}{'…' if len(over) > 6 else ''}")
+            stuck, pending = [], []
+            for k in over:
+                a = asof.get(k) if isinstance(asof.get(k), dict) else {}
+                pe_d, csv_d = a.get("pe_date"), a.get("csv_last_date")
+                if pe_d and csv_d and pe_d < csv_d:
+                    pending.append(f"{k}(PE至{pe_d})")
+                else:
+                    stuck.append(k)
+            if stuck:
+                c.add("L1", "L1-8", "PE 数值卡住", "真实 PE 连续 3 次不变",
+                      f"{len(stuck)} 只", "WARN", f"{stuck[:6]}{'…' if len(stuck) > 6 else ''}")
+            else:
+                note = (f"当日源未发布 {len(pending)} 只（PE 基准日落后 CSV 末日，时点差非故障）"
+                        if pending else "streak<3")
+                c.add("L1", "L1-8", "PE 数值卡住", "真实 PE 连续 3 次不变",
+                      note, "PASS", f"{pending[:6]}")
         except Exception as e:
             c.add("L1", "L1-8", "PE 数值卡住", "可解析", "解析失败", "WARN", str(e))
     else:

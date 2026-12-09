@@ -42,6 +42,12 @@ _QQQ_PE_STATE_PATH = "./data/_qqq_pe_last_fill.json"
 # PE 值 streak 状态持久化文件（记录每个指数连续几天 PE 和前一天完全相同）
 _PE_STREAK_STATE_PATH = "./data/_pe_value_streak.json"
 
+# 【2026-12-09】每个指数"真实数据基准日"：当天 PE / 收盘 究竟发布到哪一天。
+# 中证官网的滚动市盈率是收盘之后才算的，18:30 跑时当天 PE 必然还没出来，
+# 会被 ffill 成前一天的值 —— 报告上却写着当天日期，看着像当天数据。
+# 这里落一份真实基准日，供报告标注与校验区分"源未发布"和"源卡住"。
+_PE_ASOF_PATH = "./data/_pe_asof.json"
+
 
 def _load_json(path: str) -> dict:
     import json
@@ -474,6 +480,27 @@ def process_incremental(new_pe_df, new_bond_df, code, name, currency, bond_code)
     valid_now = combined['ERP'].notna().sum()
     print(f"   ✅ {name} {action}！总记录: {len(combined)} 天，有效ERP: {valid_now} 天")
 
+    # ── 记录真实数据基准日：当天 PE / 收盘源到底发布到哪一天 ──────────────
+    # CSV 里当天那行是 ffill 出来的，肉眼分不出"源没更新"还是"真的就是这值"。
+    # 这份 json 是唯一能区分两者的依据，报告标注与校验都读它。
+    try:
+        pe_valid = pe_s.dropna()
+        close_valid = (close_s.dropna() if not close_s.empty else pd.Series(dtype=float))
+        last_row = pd.to_datetime(combined['Date']).max()
+        asof = _load_json(_PE_ASOF_PATH)
+        asof[code] = {
+            "pe_date": pe_valid.index.max().strftime("%Y-%m-%d") if len(pe_valid) else None,
+            "close_date": close_valid.index.max().strftime("%Y-%m-%d") if len(close_valid) else None,
+            "csv_last_date": last_row.strftime("%Y-%m-%d"),
+            "updated": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        }
+        _save_json(_PE_ASOF_PATH, asof)
+        if asof[code]["pe_date"] and asof[code]["pe_date"] < asof[code]["csv_last_date"]:
+            print(f"   ⏳ {name} 当日 PE 源未发布：PE 截至 {asof[code]['pe_date']}，"
+                  f"CSV 已到 {asof[code]['csv_last_date']}（该行为 ffill 值）")
+    except Exception as e:
+        print(f"   ⚠️ [{code}] 记录数据基准日失败：{e}")
+
     # ── 新鲜度校验 1：最新一行日期是否够新 ──────────────────────────────────
     _freshness_results.append(
         check_date_freshness(
@@ -485,7 +512,11 @@ def process_incremental(new_pe_df, new_bond_df, code, name, currency, bond_code)
     )
 
     # ── 新鲜度校验 2：今天的 PE 是否和昨天完全相同（怀疑数据源返回旧缓存）──
-    valid_pe = combined[['Date', 'PE']].dropna().sort_values('Date')
+    # 【2026-12-09】streak 改用"本次真实抓到的 PE"（ffill 之前的 new_pe_df）。
+    # 原先用 combined（已 ffill）比较最后两行：当天行必然等于前一天的值，
+    # 于是 streak 每个交易日照样 +1，与源是否真卡住无关 —— 930794 因此被误报
+    # "连续 22 次不变"，而它真实 PE 平均每 1.1 行就变一次。
+    valid_pe = new_pe_df[['Date', 'PE']].dropna().sort_values('Date')
     if len(valid_pe) >= 2:
         today_row = {"date": str(valid_pe.iloc[-1]['Date']), "PE": float(valid_pe.iloc[-1]['PE'])}
         yesterday_row = {"date": str(valid_pe.iloc[-2]['Date']), "PE": float(valid_pe.iloc[-2]['PE'])}

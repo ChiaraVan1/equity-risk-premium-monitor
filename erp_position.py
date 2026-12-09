@@ -26,6 +26,25 @@ from analysis.sentiment import build_sentiment_block
 from analysis.utils import (check_metric_freshness, build_freshness_note, generate_action_sentence,
                              _format_win_odds, _format_range, safe_action_markers)
 from report.markdown import build_summary_block, save_html_report, send_to_wechat
+
+
+def get_pe_asof(code):
+    """返回该标的真实 PE 基准日 (pe_date, csv_last_date)，缺失返回 (None, None)。
+
+    【2026-12-09】CSV 当天行的 PE 是 ffill 出来的（中证官网当天 PE 要到收盘后
+    很久才发布），报告只写"价格数据日期"会把 ffill 值冒充当日估值。这里读
+    fetch 落下的 data/_pe_asof.json，把真实 PE 基准日单独标出来。
+    """
+    import json as _json
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "_pe_asof.json")
+    try:
+        with open(p, encoding="utf-8") as f:
+            v = _json.load(f).get(str(code))
+        if isinstance(v, dict):
+            return v.get("pe_date"), v.get("csv_last_date")
+    except Exception:
+        pass
+    return None, None
 from report.erp_chart import build_erp_chart
 from fetch.freshness import check_freshness_report_health
 from analysis.dividend_yield_analysis import build_dividend_yield_block
@@ -456,7 +475,17 @@ def analyze_and_suggest(code, name, prepared_data, summary_list=None):
 
     # 生成各类分析块
     holding = is_holding(code)
-    header_block = f"## {name}（{code}）\n{price_meta_line}{freshness_note}{price_source_note}"
+
+    # 估值基准日：当 CSV 末行 PE 是 ffill 值时必须明说，否则会被当成当日估值
+    _pe_date, _csv_last = get_pe_asof(code)
+    pe_meta_line = ""
+    if _pe_date and _csv_last and _pe_date < _csv_last:
+        pe_meta_line = (
+            f"> 📊 估值(PE)基准日：**{_pe_date}**"
+            f"（当日 PE 源未发布，本块 ERP 用前一日市盈率，收盘到 {_csv_last}）\n\n"
+        )
+
+    header_block = f"## {name}（{code}）\n{price_meta_line}{pe_meta_line}{freshness_note}{price_source_note}"
 
     shiller_block = build_shiller_block(code, (
         prepared_data.get("shiller_grouped"),
