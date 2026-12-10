@@ -542,7 +542,7 @@ def analyze_and_suggest(code, name, prepared_data, summary_list=None):
     ma_position_block = build_ma_position_block(code, price_series, holding)
 
     # 网格档位：锚（买入均价，冻结）+ 等比 10%，只给持有标的。贴在判据行末尾，不单独占段。
-    grid_str = build_grid_inline(code)
+    grid_str = build_grid_inline(code, holding=bool(holding))
 
     # 个股「分红口径」区块：股息率 − 国债利差。只对个股（source=baidu）生成。
     dividend_value_block = ""

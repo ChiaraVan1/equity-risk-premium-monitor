@@ -90,35 +90,39 @@ def price_of(code):
         return None
 
 
-def next_buy_point(code):
-    """返回 (触发价, 第几档, 距现价百分比) 或 None。"""
+def next_buy_point(code, holding=False):
+    """返回 (触发价, 第几档, 距现价百分比) 或 None。
+
+    holding=True：锚＝券商买入均价，第 1 档（＝锚）已经成交，故从第 2 档起找，
+    避免把已成交价再当作待买价（2026-12-10 定）。
+    """
     anchor = load_state().get(str(code))
     price = price_of(code)
     if not anchor or not price:
         return None
     step = cur_step()
-    for k in range(level_count(step)):
+    for k in range(1 if holding else 0, level_count(step)):
         level = anchor * (1 - step / 100.0) ** k
         if level < price:
             return level, k + 1, (level / price - 1) * 100
     return None
 
 
-def build_grid_inline(code):
+def build_grid_inline(code, holding=False):
     """给决策仪表盘用的行内片段（接在该只判据行末尾），无锚时返回空串。"""
     anchor = load_state().get(str(code))
     if not anchor:
         return ""
-    nxt = next_buy_point(code)
+    nxt = next_buy_point(code, holding=holding)
     if not nxt:
         return ""
     level, n, gap = nxt
     return f"锚 {anchor:.4f}（冻结） · 下一买点 {level:.4f}（第 {n} 档，还差 {abs(gap):.1f}%）"
 
 
-def build_grid_block(code):
+def build_grid_block(code, holding=False):
     """兼容旧调用：行内片段 + 空行。"""
-    frag = build_grid_inline(code)
+    frag = build_grid_inline(code, holding=holding)
     return frag + "\n\n" if frag else ""
 
 
