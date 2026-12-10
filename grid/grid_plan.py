@@ -104,8 +104,8 @@ def next_buy_point(code):
     return None
 
 
-def build_grid_block(code):
-    """给日报用的单只一行档位说明；无成本数据时返回空串。"""
+def build_grid_inline(code):
+    """给决策仪表盘用的行内片段（接在该只判据行末尾），无锚时返回空串。"""
     anchor = load_state().get(str(code))
     if not anchor:
         return ""
@@ -113,7 +113,13 @@ def build_grid_block(code):
     if not nxt:
         return ""
     level, n, gap = nxt
-    return f"**网格档位**：锚 {anchor:.4f}（冻结） · 下一买点 {level:.4f}（第 {n} 档，还差 {abs(gap):.1f}%）\n\n"
+    return f"锚 {anchor:.4f}（冻结） · 下一买点 {level:.4f}（第 {n} 档，还差 {abs(gap):.1f}%）"
+
+
+def build_grid_block(code):
+    """兼容旧调用：行内片段 + 空行。"""
+    frag = build_grid_inline(code)
+    return frag + "\n\n" if frag else ""
 
 
 if __name__ == "__main__":

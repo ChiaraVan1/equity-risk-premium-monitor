@@ -73,6 +73,8 @@ def _stock_line(r, with_spread=True):
         parts.append("利差隐含价 %.2f" % r["div_implied"])
     if r.get("cap_short"):
         parts.append(r["cap_short"])
+    if r.get("grid_str"):
+        parts.append(r["grid_str"])
     return " · ".join(parts)
 
 
@@ -155,10 +157,12 @@ def build_summary_block(summary_list: list, output_format: str = "html") -> str:
                 wo_str = r.get("win_odds_str", "─")
                 range_str = r.get("range_str", "─")
 
+                grid_str = r.get("grid_str", "")
                 lines.append(
                     f"\n{badge}{r['name']} · 分位 {r.get('zone_pct', '─')} · {r.get('tier', '─')}"
                     f"{extra_str}"
                     f" · {wo_str} · {range_str} · {action}"
+                    + (f" · {grid_str}" if grid_str else "")
                 )
                 # 未持仓但回撤已触线：不进「需要处理」置顶区，但补一行观察提示，
                 # 避免信息彻底消失。
@@ -230,7 +234,9 @@ def build_summary_block(summary_list: list, output_format: str = "html") -> str:
                     f'<td class="col-name">{badge}{r["name"]}</td>'
                     f'<td class="col-pos {pos_cls}">{r.get("zone_pct", "─")}<br>'
                     f'<span class="col-sub">{r.get("tier", "─")}</span></td>'
-                    f'<td class="col-action">{wo_str} · {range_str} · {action}</td>'
+                    f'<td class="col-action">{wo_str} · {range_str} · {action}'
+                    + (f' · {r["grid_str"]}' if r.get("grid_str") else '')
+                    + '</td>'
                     f'</tr>'
                 )
                 # 未持仓但回撤已触线：不进「需要处理」置顶区，紧跟一行观察提示

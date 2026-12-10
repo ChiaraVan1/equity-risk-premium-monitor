@@ -50,7 +50,7 @@ from fetch.freshness import check_freshness_report_health
 from analysis.dividend_yield_analysis import build_dividend_yield_block
 from analysis.etf_quality import build_etf_quality_block
 from analysis.ma_position import build_ma_position_block
-from grid.grid_plan import build_grid_block
+from grid.grid_plan import build_grid_inline
 from report.target_price import build_target_price_suffix, get_target
 
 
@@ -541,8 +541,8 @@ def analyze_and_suggest(code, name, prepared_data, summary_list=None):
     # 不再埋在"减仓/止盈"明细表里。失败返回空串，不影响主报告。
     ma_position_block = build_ma_position_block(code, price_series, holding)
 
-    # 网格档位：锚（买入均价，冻结）+ 等比 10%，只给持有标的。锚缺失时返回空串。
-    grid_block = build_grid_block(code)
+    # 网格档位：锚（买入均价，冻结）+ 等比 10%，只给持有标的。贴在判据行末尾，不单独占段。
+    grid_str = build_grid_inline(code)
 
     # 个股「分红口径」区块：股息率 − 国债利差。只对个股（source=baidu）生成。
     dividend_value_block = ""
@@ -578,9 +578,9 @@ def analyze_and_suggest(code, name, prepared_data, summary_list=None):
 
     if holding and is_stock:
         # 个股（2026-12-07）：ERP 分位区块、评级、趋势斜率全部移出，分红口径打头
-        md = f"""{header_block}{dividend_value_block}{cap_block}{grid_block}{sentiment_block}{ma_position_block}"""
+        md = f"""{header_block}{dividend_value_block}{cap_block}{sentiment_block}{ma_position_block}"""
     elif holding:
-        md = f"""{header_block}{position_block}{cap_block}{grid_block}{dividend_value_block}{target_suffix}{unified_block}{trend_block}{sentiment_block}{dividend_block}{ma_position_block}{etf_block}{shiller_block}"""
+        md = f"""{header_block}{position_block}{cap_block}{dividend_value_block}{target_suffix}{unified_block}{trend_block}{sentiment_block}{dividend_block}{ma_position_block}{etf_block}{shiller_block}"""
     else:
         # 观察池：不逐只展开模块，只保留一行估值摘要，降低报告长度
         md = (f"{header_block}\n\n"
@@ -638,6 +638,7 @@ def analyze_and_suggest(code, name, prepared_data, summary_list=None):
             "div_implied": stock_metrics["implied"] if stock_metrics else None,
             "author_target": float(stock_target["target"]) if stock_target and stock_target.get("target") else None,
             "cap_short": cap_short(code) if holding else "",
+            "grid_str": grid_str,
         })
 
     return md
