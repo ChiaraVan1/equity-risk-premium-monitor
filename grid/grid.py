@@ -91,9 +91,9 @@ def build():
                 break
         gap = (trig / price - 1) * 100 if (trig and price) else None
         if trig is None:
-            note = f"已跌破成本 {DEPTH_PCT:g}%，档位用尽"
+            note = f"已跌破锚 {DEPTH_PCT:g}%，档位用尽"
         elif nxt == 1:
-            note = "高于成本，跌回成本才加仓"
+            note = "高于锚，跌回锚才加仓"
         else:
             note = "距上一档已跌破，等这条线"
         rows.append({"name": name, "code": code, "anchor": anchor, "base": base,
@@ -139,7 +139,7 @@ def _gold_context():
 
 def render(rows, asof):
     lines = [f"# 档位表 · 截至 {asof}（档距 {cur_step():g}%，最深 −{DEPTH_PCT:g}%；当日收盘价）", "",
-             "| 标的 | 基准 | 现价 | 相对基准 | 下一买点 | 还差 | 说明 |",
+             "| 标的 | 锚（冻结） | 现价 | 相对锚 | 下一买点 | 还差 | 说明 |",
              "|---|---|---|---|---|---|---|"]
     for r in rows:
         if r["anchor"] is None:

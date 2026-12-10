@@ -541,7 +541,7 @@ def analyze_and_suggest(code, name, prepared_data, summary_list=None):
     # 不再埋在"减仓/止盈"明细表里。失败返回空串，不影响主报告。
     ma_position_block = build_ma_position_block(code, price_series, holding)
 
-    # 网格档位：固定成本价 + 等差 5%，只给持有标的。成本数据缺失时返回空串。
+    # 网格档位：锚（买入均价，冻结）+ 等比 10%，只给持有标的。锚缺失时返回空串。
     grid_block = build_grid_block(code)
 
     # 个股「分红口径」区块：股息率 − 国债利差。只对个股（source=baidu）生成。

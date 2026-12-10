@@ -113,7 +113,7 @@ def build_grid_block(code):
     if not nxt:
         return ""
     level, n, gap = nxt
-    return f"**网格档位**：基准 {anchor:.4f}（上次成交价） · 下一买点 {level:.4f}（第 {n} 档，还差 {abs(gap):.1f}%）\n\n"
+    return f"**网格档位**：锚 {anchor:.4f}（冻结） · 下一买点 {level:.4f}（第 {n} 档，还差 {abs(gap):.1f}%）\n\n"
 
 
 if __name__ == "__main__":
