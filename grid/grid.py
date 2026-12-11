@@ -4,7 +4,7 @@
 
 数据来源
   成本：data/grid_state.csv（code, name, anchor）—— 自己填
-  现价：data/etf_price.csv 最后一个交易日（系统每天 18:30 更新）
+  现价：data/etf_price.csv 最后一个交易日（系统每天 20:30 更新）
 
 口径
   第 1 档 = anchor 本身（首笔买入价）

@@ -65,7 +65,7 @@ erp_position.py（主入口）
 
 ### 每日更新链路
 
-1. cron-job.org 每天 18:30（6:30 PM）CST 触发 `workflow_dispatch`。
+1. cron-job.org 每天 20:30（8:30 PM）CST 触发 `workflow_dispatch`。
 2. 云端是唯一写入方：ETF 指标 → 前复权（QuantDash）→ 国债 PE → 股息率 → 报告 → gh-pages → 微信推送。
 
 ---

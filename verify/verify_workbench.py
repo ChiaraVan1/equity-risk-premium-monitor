@@ -35,7 +35,7 @@ OUT_JSON = os.path.join(VERIFY, "report.json")
 
 # 判据常量（改这里就是改 SOP）
 TH_FRESH_REPORT_H = 26          # 校验器自身 ≤26h
-TH_ERP_COMMIT = "18:50"         # ERP commit 时点
+TH_ERP_COMMIT = "20:55"         # ERP commit 时点（下游 21:00 日报要读）
 TH_ERP_ID_BP = 2.0              # 恒等式容差 (bp)
 TH_ERP_ID_WARN_BP = 10.0
 TH_PCT_DIFF = 1.0               # 涨跌幅交叉容差 (pct)

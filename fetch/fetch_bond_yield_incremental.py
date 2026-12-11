@@ -43,7 +43,7 @@ _QQQ_PE_STATE_PATH = "./data/_qqq_pe_last_fill.json"
 _PE_STREAK_STATE_PATH = "./data/_pe_value_streak.json"
 
 # 【2026-12-09】每个指数"真实数据基准日"：当天 PE / 收盘 究竟发布到哪一天。
-# 中证官网的滚动市盈率是收盘之后才算的，18:30 跑时当天 PE 必然还没出来，
+# 中证官网的滚动市盈率是收盘之后才算的，晚间跑（现为 20:30）时当天 PE 也可能还没发布，
 # 会被 ffill 成前一天的值 —— 报告上却写着当天日期，看着像当天数据。
 # 这里落一份真实基准日，供报告标注与校验区分"源未发布"和"源卡住"。
 _PE_ASOF_PATH = "./data/_pe_asof.json"

@@ -1,6 +1,8 @@
 name: Equity Risk Premium Monitor Bot
 on:
-  # 仅保留 workflow_dispatch，由 cron-job.org 每天 18:30（6:30 PM）触发一次。
+  # 仅保留 workflow_dispatch，由 cron-job.org 每天 20:30（8:30 PM）触发一次。
+  # 时点约束：下游 21:00 的组合日报要读本仓 data/etf_price_adj.csv 算 MA20，
+  # 本任务近两次耗时 19–24 分钟，20:30 起跑约 20:52 完成，余量约 8 分钟。
   # （原内置 schedule 定时因 GitHub Actions 调度延迟常拖到 22 点后，且与
   #   cron-job.org 的 dispatch 形成一天两次重复触发，故移除。）
   workflow_dispatch:
