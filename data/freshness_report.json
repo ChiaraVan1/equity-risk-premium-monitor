@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-10T12:41:13.642920",
+  "generated_at": "2026-12-11T12:44:43.181526",
   "results": [
     {
       "label": "QQQ_PE_TODAY",
       "fresh": true,
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:10.504839"
+      "checked_at": "2026-12-11T12:36:12.683126"
     },
     {
       "label": "ERP-000300",
@@ -15,16 +15,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:20.601489"
+      "checked_at": "2026-12-11T12:36:20.788369"
     },
     {
       "label": "PE数值-000300",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:20.606197"
+      "checked_at": "2026-12-11T12:36:20.791874"
     },
     {
       "label": "ERP-000688",
@@ -32,16 +32,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:22.840758"
+      "checked_at": "2026-12-11T12:36:23.219113"
     },
     {
       "label": "PE数值-000688",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:22.845271"
+      "checked_at": "2026-12-11T12:36:23.222112"
     },
     {
       "label": "ERP-000922",
@@ -49,16 +49,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:24.698826"
+      "checked_at": "2026-12-11T12:36:25.143120"
     },
     {
       "label": "PE数值-000922",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:24.703478"
+      "checked_at": "2026-12-11T12:36:25.146698"
     },
     {
       "label": "ERP-000015",
@@ -66,16 +66,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:26.551502"
+      "checked_at": "2026-12-11T12:36:27.207292"
     },
     {
       "label": "PE数值-000015",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:26.556001"
+      "checked_at": "2026-12-11T12:36:27.210774"
     },
     {
       "label": "ERP-399989",
@@ -83,16 +83,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:28.426540"
+      "checked_at": "2026-12-11T12:36:28.827471"
     },
     {
       "label": "PE数值-399989",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:28.431116"
+      "checked_at": "2026-12-11T12:36:28.830890"
     },
     {
       "label": "ERP-931071",
@@ -100,16 +100,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:30.303418"
+      "checked_at": "2026-12-11T12:36:31.425186"
     },
     {
       "label": "PE数值-931071",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:30.307737"
+      "checked_at": "2026-12-11T12:36:31.428650"
     },
     {
       "label": "ERP-000069",
@@ -117,16 +117,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:32.147850"
+      "checked_at": "2026-12-11T12:36:33.362357"
     },
     {
       "label": "PE数值-000069",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:32.152360"
+      "checked_at": "2026-12-11T12:36:33.365946"
     },
     {
       "label": "ERP-930781",
@@ -134,16 +134,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:34.560568"
+      "checked_at": "2026-12-11T12:36:34.975372"
     },
     {
       "label": "PE数值-930781",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:34.564896"
+      "checked_at": "2026-12-11T12:36:34.978639"
     },
     {
       "label": "ERP-399975",
@@ -151,16 +151,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:37.321711"
+      "checked_at": "2026-12-11T12:36:36.871534"
     },
     {
       "label": "PE数值-399975",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:37.326760"
+      "checked_at": "2026-12-11T12:36:36.875575"
     },
     {
       "label": "ERP-399967",
@@ -168,16 +168,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:39.548996"
+      "checked_at": "2026-12-11T12:36:39.358691"
     },
     {
       "label": "PE数值-399967",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:39.553379"
+      "checked_at": "2026-12-11T12:36:39.362019"
     },
     {
       "label": "ERP-931066",
@@ -185,16 +185,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:41.355330"
+      "checked_at": "2026-12-11T12:36:40.967288"
     },
     {
       "label": "PE数值-931066",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:41.359772"
+      "checked_at": "2026-12-11T12:36:40.970689"
     },
     {
       "label": "ERP-930794",
@@ -202,16 +202,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:43.282695"
+      "checked_at": "2026-12-11T12:36:42.560587"
     },
     {
       "label": "PE数值-930794",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:43.286948"
+      "checked_at": "2026-12-11T12:36:42.563781"
     },
     {
       "label": "ERP-930598",
@@ -219,16 +219,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:45.893787"
+      "checked_at": "2026-12-11T12:36:44.361405"
     },
     {
       "label": "PE数值-930598",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:45.898025"
+      "checked_at": "2026-12-11T12:36:44.364595"
     },
     {
       "label": "ERP-000819",
@@ -236,16 +236,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:47.769259"
+      "checked_at": "2026-12-11T12:36:48.127009"
     },
     {
       "label": "PE数值-000819",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:47.773544"
+      "checked_at": "2026-12-11T12:36:48.130502"
     },
     {
       "label": "ERP-950125",
@@ -253,16 +253,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:55.111345"
+      "checked_at": "2026-12-11T12:36:50.052334"
     },
     {
       "label": "PE数值-950125",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:55.115535"
+      "checked_at": "2026-12-11T12:36:50.055392"
     },
     {
       "label": "ERP-931637",
@@ -270,16 +270,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:57.603604"
+      "checked_at": "2026-12-11T12:36:51.740924"
     },
     {
       "label": "PE数值-931637",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:36:57.608124"
+      "checked_at": "2026-12-11T12:36:51.744344"
     },
     {
       "label": "ERP-399986",
@@ -287,16 +287,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:37:00.526528"
+      "checked_at": "2026-12-11T12:36:53.462429"
     },
     {
       "label": "PE数值-399986",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:37:00.530864"
+      "checked_at": "2026-12-11T12:36:53.466047"
     },
     {
       "label": "ERP-930633",
@@ -304,16 +304,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:37:02.741680"
+      "checked_at": "2026-12-11T12:36:55.045069"
     },
     {
       "label": "PE数值-930633",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:37:02.745910"
+      "checked_at": "2026-12-11T12:36:55.048235"
     },
     {
       "label": "ERP-931946",
@@ -321,16 +321,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:37:05.132441"
+      "checked_at": "2026-12-11T12:36:56.681549"
     },
     {
       "label": "PE数值-931946",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:37:05.136693"
+      "checked_at": "2026-12-11T12:36:56.684763"
     },
     {
       "label": "HSTECH-PS",
@@ -338,10 +338,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:41:08.756436",
+      "checked_at": "2026-12-11T12:44:39.083045",
       "reason_prefix": "按文件修改时间校验（无日期列）"
     },
     {
@@ -350,10 +350,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:41:13.635734",
+      "checked_at": "2026-12-11T12:44:43.176778",
       "reason_prefix": "按文件修改时间校验（无日期列）"
     },
     {
@@ -362,10 +362,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-09",
+      "last_date": "2026-12-10",
       "staleness_days": 1,
       "reason": "",
-      "checked_at": "2026-12-10T12:41:13.635785"
+      "checked_at": "2026-12-11T12:44:43.176828"
     },
     {
       "label": "ETF净值序列",
@@ -373,10 +373,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:41:13.639309"
+      "checked_at": "2026-12-11T12:44:43.179273"
     },
     {
       "label": "基准指数涨跌幅序列",
@@ -384,42 +384,42 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:41:13.640944"
+      "checked_at": "2026-12-11T12:44:43.180284"
     },
     {
       "label": "FRED-US10Y",
       "fresh": true,
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:15.827140"
+      "checked_at": "2026-12-11T12:36:15.810813"
     },
     {
       "label": "FRED-FR10Y",
       "fresh": true,
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:16.134022"
+      "checked_at": "2026-12-11T12:36:16.062779"
     },
     {
       "label": "FRED-DE10Y",
       "fresh": true,
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:16.472168"
+      "checked_at": "2026-12-11T12:36:16.264597"
     },
     {
       "label": "FRED-JP10Y",
       "fresh": true,
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:16.799238"
+      "checked_at": "2026-12-11T12:36:16.474060"
     },
     {
       "label": "ERP-SPY",
@@ -427,10 +427,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:37.362460"
+      "checked_at": "2026-12-11T12:36:36.897160"
     },
     {
       "label": "PE数值-SPY",
@@ -444,10 +444,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:37.398418"
+      "checked_at": "2026-12-11T12:36:36.918749"
     },
     {
       "label": "PE数值-QQQ",
@@ -461,10 +461,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:37.417972"
+      "checked_at": "2026-12-11T12:36:36.931142"
     },
     {
       "label": "PE数值-EWQ",
@@ -478,10 +478,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:37.460739"
+      "checked_at": "2026-12-11T12:36:36.976133"
     },
     {
       "label": "PE数值-EWG",
@@ -495,10 +495,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:37.478488"
+      "checked_at": "2026-12-11T12:36:36.987606"
     },
     {
       "label": "PE数值-EWJ",
@@ -512,10 +512,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:36:37.515557"
+      "checked_at": "2026-12-11T12:36:37.010156"
     },
     {
       "label": "PE数值-EEM",
@@ -529,10 +529,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:41:13.637920"
+      "checked_at": "2026-12-11T12:44:43.178409"
     },
     {
       "label": "ERP-980032",
@@ -540,16 +540,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:37:06.588564"
+      "checked_at": "2026-12-11T12:36:57.675778"
     },
     {
       "label": "PE数值-980032",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:37:06.591307"
+      "checked_at": "2026-12-11T12:36:57.678155"
     },
     {
       "label": "ERP-600585",
@@ -557,16 +557,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:37:19.664279"
+      "checked_at": "2026-12-11T12:37:22.981933"
     },
     {
       "label": "PE数值-600585",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:37:19.668623"
+      "checked_at": "2026-12-11T12:37:22.985164"
     },
     {
       "label": "ERP-601006",
@@ -574,16 +574,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:37:28.041100"
+      "checked_at": "2026-12-11T12:37:41.956057"
     },
     {
       "label": "PE数值-601006",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:37:28.045337"
+      "checked_at": "2026-12-11T12:37:41.958892"
     },
     {
       "label": "ERP-600600",
@@ -591,16 +591,16 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:37:39.799133"
+      "checked_at": "2026-12-11T12:38:04.076465"
     },
     {
       "label": "PE数值-600600",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:37:39.803581"
+      "checked_at": "2026-12-11T12:38:04.080018"
     },
     {
       "label": "ERP-HSTECH",
@@ -616,10 +616,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:37:47.265774"
+      "checked_at": "2026-12-11T12:38:19.166587"
     },
     {
       "label": "ERP-603833",
@@ -627,10 +627,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:37:57.793274"
+      "checked_at": "2026-12-11T12:38:36.670230"
     },
     {
       "label": "ERP-603365",
@@ -638,10 +638,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:38:05.295981"
+      "checked_at": "2026-12-11T12:38:54.040747"
     },
     {
       "label": "ERP-600987",
@@ -649,10 +649,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:38:11.998379"
+      "checked_at": "2026-12-11T12:39:11.575207"
     },
     {
       "label": "ERP-600612",
@@ -660,10 +660,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:38:18.752546"
+      "checked_at": "2026-12-11T12:39:29.815841"
     },
     {
       "label": "ERP-002555",
@@ -671,10 +671,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:38:28.568645"
+      "checked_at": "2026-12-11T12:39:45.868001"
     },
     {
       "label": "ERP-603444",
@@ -682,10 +682,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:38:37.156102"
+      "checked_at": "2026-12-11T12:40:03.953476"
     },
     {
       "label": "ERP-600398",
@@ -693,10 +693,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:38:43.146167"
+      "checked_at": "2026-12-11T12:40:23.969819"
     },
     {
       "label": "ERP-603277",
@@ -704,10 +704,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:38:48.935273"
+      "checked_at": "2026-12-11T12:40:42.042103"
     },
     {
       "label": "ERP-603886",
@@ -715,10 +715,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:38:58.528770"
+      "checked_at": "2026-12-11T12:40:59.573866"
     },
     {
       "label": "ERP-603511",
@@ -726,10 +726,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:39:05.820029"
+      "checked_at": "2026-12-11T12:41:19.460088"
     },
     {
       "label": "ERP-002027",
@@ -737,10 +737,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:39:13.723221"
+      "checked_at": "2026-12-11T12:41:35.501575"
     },
     {
       "label": "ERP-002345",
@@ -748,10 +748,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:39:20.992441"
+      "checked_at": "2026-12-11T12:41:51.391525"
     },
     {
       "label": "ERP-000848",
@@ -759,10 +759,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:39:30.080903"
+      "checked_at": "2026-12-11T12:42:08.402574"
     },
     {
       "label": "ERP-601928",
@@ -770,10 +770,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:39:37.330792"
+      "checked_at": "2026-12-11T12:42:23.164266"
     },
     {
       "label": "ERP-002563",
@@ -781,10 +781,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:39:44.843727"
+      "checked_at": "2026-12-11T12:42:44.168999"
     },
     {
       "label": "ERP-002737",
@@ -792,10 +792,10 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:39:54.358585"
+      "checked_at": "2026-12-11T12:43:10.193495"
     },
     {
       "label": "ERP-603515",
@@ -803,118 +803,118 @@
       "fresh": true,
       "level": "ok",
       "kind": "",
-      "last_date": "2026-12-10",
+      "last_date": "2026-12-11",
       "staleness_days": 0,
       "reason": "",
-      "checked_at": "2026-12-10T12:40:01.804179"
+      "checked_at": "2026-12-11T12:43:29.179473"
     },
     {
       "label": "PE数值-002327",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:37:47.270302"
+      "checked_at": "2026-12-11T12:38:19.170820"
     },
     {
       "label": "PE数值-603833",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:37:57.797532"
+      "checked_at": "2026-12-11T12:38:36.673934"
     },
     {
       "label": "PE数值-603365",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:38:05.300335"
+      "checked_at": "2026-12-11T12:38:54.044269"
     },
     {
       "label": "PE数值-600987",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:38:12.002642"
+      "checked_at": "2026-12-11T12:39:11.578575"
     },
     {
       "label": "PE数值-600612",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:38:18.756972"
+      "checked_at": "2026-12-11T12:39:29.820004"
     },
     {
       "label": "PE数值-002555",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:38:28.572913"
+      "checked_at": "2026-12-11T12:39:45.871640"
     },
     {
       "label": "PE数值-603444",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:38:37.160347"
+      "checked_at": "2026-12-11T12:40:03.957191"
     },
     {
       "label": "PE数值-600398",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:38:43.150510"
+      "checked_at": "2026-12-11T12:40:23.973956"
     },
     {
       "label": "PE数值-603277",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:38:48.939524"
+      "checked_at": "2026-12-11T12:40:42.045862"
     },
     {
       "label": "PE数值-603886",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:38:58.533003"
+      "checked_at": "2026-12-11T12:40:59.577737"
     },
     {
       "label": "PE数值-603511",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:39:05.824247"
+      "checked_at": "2026-12-11T12:41:19.464229"
     },
     {
       "label": "PE数值-002027",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:39:13.727427"
+      "checked_at": "2026-12-11T12:41:35.505501"
     },
     {
       "label": "PE数值-002345",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:39:20.996679"
+      "checked_at": "2026-12-11T12:41:51.394925"
     },
     {
       "label": "PE数值-000848",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:39:30.085312"
+      "checked_at": "2026-12-11T12:42:08.406360"
     },
     {
       "label": "PE数值-601928",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:39:37.335111"
+      "checked_at": "2026-12-11T12:42:23.167702"
     },
     {
       "label": "PE数值-002563",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:39:44.848129"
+      "checked_at": "2026-12-11T12:42:44.172811"
     },
     {
       "label": "PE数值-002737",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:39:54.363174"
+      "checked_at": "2026-12-11T12:43:10.196917"
     },
     {
       "label": "PE数值-603515",
       "stale_flag": false,
       "stale_note": "",
-      "checked_at": "2026-12-10T12:40:01.808930"
+      "checked_at": "2026-12-11T12:43:29.182881"
     }
   ],
   "stale_count": 1,
