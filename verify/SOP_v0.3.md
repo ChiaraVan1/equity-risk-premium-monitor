@@ -45,7 +45,7 @@
 |---|---|---|---|
 | 当日任务成功 | GitHub run `conclusion` | 当日 20:30 批次 `success` | FAIL |
 | 校验器自身在跑 | `data/freshness_report.json` 生成时间 | ≤26h；26–48h → WARN；>48h 或缺失 → FAIL | WARN/FAIL |
-| ERP 完成时点 | 当日 run 的 commit 时间 | ≤20:55（下游 21:00 要读） | WARN |
+| ERP 完成时点 | 当日 run 的 commit 时间 | ≤20:55 | WARN |
 | 报告产物日期 | `docs/report.html` | = 数据日；落后 1 交易日 → WARN，≥2 → FAIL | WARN/FAIL |
 
 ### L1 取数层（陈旧、静默断链、量纲）
@@ -99,7 +99,7 @@
 | 目标价范围 | `fund-daily-report` config `_policy` | 只推榜内、`armed=true`；归档 7 只零出现 | FAIL |
 | **每日一次** | `local_alerts.json` | **每交易日最多提醒 1 次**；同一交易日内重复推送 → FAIL；跨交易日未推（条件仍成立）→ FAIL | FAIL |
 | MA20 提示 | `ma20_check.py` 输出 | 只在状态翻转日出现 | WARN |
-| 下游可读 | `etf_price_adj.csv` commit 时间 | 21:00 前已更新（基金日报 MA20 依赖它） | WARN |
+| 下游可读 | `etf_price_adj.csv` commit 时间 | 当日 21:00 前已更新 | WARN |
 
 ---
 
@@ -138,7 +138,6 @@
 | 手动 | 任意 | `workflow_dispatch`，可指定 `sample` / `dry_run` |
 | 例外 | 改 config / 换数据源 / 升级 akshare 后 | 手动补跑全量 |
 
-> 核验依赖：ERP 须在 20:55 前 push，日报 21:00 才读得到当日 `etf_price_adj.csv`；拖过 21:00 时由 L5「下游可读」报 WARN。
 
 ---
 
@@ -181,7 +180,7 @@
 3. 报告 + 微信告警（WARN 合并一条）✓
 4. 容差按第三节 ✓，PE 超差记 WARN ✓
 5. 提醒改"每交易日一次" ✓
-6. 基金日报触发 21:00 ✓
+6. 下游时点按 docs 执行，本仓不重复描述 ✓
 7. 推送送达不检查 ✓
 8. 核验时点 21:15，等两套都跑完再执行 ✓
 9. **首期不做豁免**：三个已知问题照实报出来，是什么结论就是什么结论 ✓
