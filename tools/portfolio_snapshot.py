@@ -94,10 +94,23 @@ def from_postmortem():
     path = files[-1]
     text = open(path, encoding="utf-8").read()
 
-    m = re.search(r"\|\s*\*\*全账户\*\*\s*\|\s*\*\*([\d,]+\.?\d*)\*\*", text)
-    if not m:
-        raise RuntimeError("复盘里没有「| **全账户** | **数字** |」行，表格结构变了")
-    total = float(m.group(1).replace(",", ""))
+    total = None
+    for line in text.splitlines():
+        if not (line.startswith("| **总资产**") or line.startswith("| **全账户**")):
+            continue
+        cells = [c.replace("*", "").strip() for c in line.strip().strip("|").split("|")]
+        # 四列总表：项目 | 期初 | 期末 | 变化 | 收益率 → 取期末；两列行 → 取第 2 格
+        for i in (2, 1):
+            if len(cells) > i:
+                try:
+                    total = float(cells[i].replace(",", ""))
+                    break
+                except ValueError:
+                    continue
+        if total is not None:
+            break
+    if total is None:
+        raise RuntimeError("复盘里没有「| **全账户/总资产** | **数字** |」行，表格结构变了")
 
     holdings = {}
     for line in text.splitlines():
@@ -107,11 +120,30 @@ def from_postmortem():
         if len(cells) < 6 or not re.fullmatch(r"\d{6}", cells[2]):
             continue
         try:
-            shares = int(cells[3].replace(",", "") or 0)
-            mv = float(cells[5].replace(",", ""))
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", cells[1]):
+                continue          # 成交流水行（方向|日期|代码|名称…），不是持仓行
+            if not re.fullmatch(r"[\d,]+\.?\d*", cells[3] or ""):
+                continue
+            # 四拆表（组|名称|代码|期初份额|期末份额|期初市值|期末市值…）取期末两列
+            if len(cells) >= 7 and re.fullmatch(r"[\d,]+\.?\d*", cells[4] or ""):
+                shares = int(float(cells[4].replace(",", "") or 0))
+                mv = float(cells[6].replace(",", ""))
+            else:
+                shares = int(cells[3].replace(",", "") or 0)
+                mv = float(cells[5].replace(",", ""))
         except ValueError:
             continue
         holdings[cells[2]] = (cells[1], shares, mv)
+
+    # 招行托管的那只不在场内表里（场外第 5 节：名称|代码|招行|期初|…|期末市值）——
+    # 6% 上限要看它的市值，缺了会让分母分子都不完整
+    for line in text.splitlines():
+        cells = [c.strip().replace("*", "") for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
+        if len(cells) >= 8 and cells[1] == "968061":
+            try:
+                holdings["968061"] = (cells[0], 0, float(cells[7].replace(",", "")))
+            except ValueError:
+                pass
 
     ym = re.search(r"(\d{4}-\d{2})", os.path.basename(path)).group(1)
     y, mo = int(ym[:4]), int(ym[5:7])
@@ -131,7 +163,12 @@ def main():
         print(f"本地 API 不可用（{e}），试线上快照")
         try:
             total, holdings, asof = from_online()
-            source = f"线上工作台内联快照（{asof}）"
+            mt, mh, masof, fname = from_postmortem()
+            if masof > asof:          # 月度已收盘：定稿的月末值比线上快照新，用月末值
+                total, holdings, asof = mt, mh, masof
+                source = f"月度复盘 {fname}（{masof} 月末值，比线上快照 {asof} 新）"
+            else:
+                source = f"线上工作台内联快照（{asof}）"
         except Exception as e2:
             print(f"线上快照不可用（{e2}），回落复盘定稿")
             total, holdings, asof, fname = from_postmortem()
