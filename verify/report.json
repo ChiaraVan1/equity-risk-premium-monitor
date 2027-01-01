@@ -1,12 +1,12 @@
 {
   "meta": {
-    "generated_at": "2026-12-17 05:42:29",
-    "data_day": "2026-12-15"
+    "generated_at": "2027-01-02 04:51:11",
+    "data_day": "2026-12-31"
   },
   "verdict": "FAIL",
   "counts": {
-    "PASS": 26,
-    "WARN": 1,
+    "PASS": 25,
+    "WARN": 2,
     "FAIL": 1,
     "SKIP": 1
   },
@@ -18,14 +18,14 @@
       "expected": "conclusion=success",
       "actual": "成功 1 / 异常 0",
       "verdict": "PASS",
-      "evidence": "run ids: [49797014828]"
+      "evidence": "run ids: [53138678682]"
     },
     {
       "layer": "L0",
       "id": "L0-2",
       "name": "校验器自身在跑",
       "expected": "≤26h",
-      "actual": "8.9h 前（2026-12-16T12:46:22）",
+      "actual": "8.1h 前（2027-01-01T12:45:54）",
       "verdict": "PASS",
       "evidence": "generated_at"
     },
@@ -34,16 +34,16 @@
       "id": "L0-3",
       "name": "ERP 完成时点",
       "expected": "≤20:55",
-      "actual": "20:53 CST",
+      "actual": "20:52 CST",
       "verdict": "PASS",
-      "evidence": "8ba3602"
+      "evidence": "07ebbdd"
     },
     {
       "layer": "L0",
       "id": "L0-4",
       "name": "报告产物日期",
-      "expected": "=2026-12-15",
-      "actual": "含 2026-12-15",
+      "expected": "=2026-12-31",
+      "actual": "含 2026-12-31",
       "verdict": "PASS",
       "evidence": "docs/report.html"
     },
@@ -54,7 +54,7 @@
       "expected": "落后 ≤1 交易日",
       "actual": "最陈旧 000300 落后 1 交易日；超 1 日 0 只",
       "verdict": "PASS",
-      "evidence": "data_day=2026-12-15；示例 [('000300', '2026-12-16', 1), ('000688', '2026-12-16', 1), ('000922', '2026-12-16', 1)]"
+      "evidence": "data_day=2026-12-31；示例 [('000300', '2026-12-31', 1), ('000688', '2026-12-31', 1), ('000922', '2026-12-31', 1)]"
     },
     {
       "layer": "L1",
@@ -63,7 +63,7 @@
       "expected": "落后 ≤1 交易日",
       "actual": "最陈旧 SPY 落后 0 交易日",
       "verdict": "PASS",
-      "evidence": "样例 [('SPY', '2026-12-16', 0), ('QQQ', '2026-12-16', 0), ('EWQ', '2026-12-16', 0)]"
+      "evidence": "样例 [('SPY', '2027-01-01', 0), ('QQQ', '2027-01-01', 0), ('EWQ', '2027-01-01', 0)]"
     },
     {
       "layer": "L1",
@@ -99,15 +99,15 @@
       "expected": "末个有效收盘价不落后数据日",
       "actual": "问题 0 只 []",
       "verdict": "PASS",
-      "evidence": "data_day=2026-12-15"
+      "evidence": "data_day=2026-12-31"
     },
     {
       "layer": "L1",
       "id": "L1-7",
       "name": "指数收盘价",
       "expected": "为空/落后仅 WARN",
-      "actual": "无值 0、末值落后 0；示例 []",
-      "verdict": "PASS",
+      "actual": "无值 0、末值落后 1；示例 [('930794', '末值 2026-12-30 落后 1 日')]",
+      "verdict": "WARN",
       "evidence": "价格主用 etf_price.csv"
     },
     {
@@ -151,16 +151,16 @@
       "id": "L2-2",
       "name": "涨跌幅交叉",
       "expected": "差 ≤1.0pct（>2.0pct FAIL）",
-      "actual": "最大差 0.32pct @931637（etf -1.05 vs pct -1.37）；超 2pct 0 只",
+      "actual": "最大差 0.34pct @000819（etf 4.55 vs pct 4.21）；超 2pct 0 只",
       "verdict": "PASS",
-      "evidence": "2026-12-15；样例 []"
+      "evidence": "2026-12-31；样例 []"
     },
     {
       "layer": "L2",
       "id": "L2-3",
       "name": "930794 分位口径",
       "expected": "起始≤2006-01-01 且样本≥总行数50%（≥2800）",
-      "actual": "样本 2906，起始 2005-04-08",
+      "actual": "样本 2921，起始 2005-04-08",
       "verdict": "PASS",
       "evidence": "data/erp_930794.csv"
     },
@@ -205,7 +205,7 @@
       "id": "L3-5",
       "name": "6% 分母基准",
       "expected": "≤45 天",
-      "actual": "基准日 2026-12-15（2 交易日）",
+      "actual": "基准日 2027-01-01（0 交易日）",
       "verdict": "PASS",
       "evidence": "portfolio_total.csv TOTAL"
     },
@@ -223,7 +223,7 @@
       "id": "L4-3",
       "name": "产物完整性",
       "expected": ">20KB 且含档位/ERP/仓位建议",
-      "actual": "80KB，区块命中 ['ERP', '仓位建议']",
+      "actual": "79KB，区块命中 ['ERP', '仓位建议']",
       "verdict": "FAIL",
       "evidence": "docs/report.html"
     },
@@ -259,7 +259,7 @@
       "id": "L5-4",
       "name": "下游可读",
       "expected": "etf_price_adj 落后 ≤1 交易日",
-      "actual": "最新 2026-12-16（1 交易日）",
+      "actual": "最新 2026-12-31（1 交易日）",
       "verdict": "PASS",
       "evidence": "基金日报 MA20 依赖此文件"
     },
